@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!-- spanisch-argentinien/index.html (GitHub Pages) | 20261128:1000 NEU: Kopie von russisch/index.html
+     GEÄNDERT: Sprache es-AR (Rioplatense), Feld es statt ru, Thema Tango-Unterricht,
+     NEU Feld ar = Hinweis „typisch argentinisch“ (Karte + Anzeige beim Abspielen) -->
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanisch lernen – Argentinien</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
+.wrap{max-width:720px;margin:auto}
+h1{margin:0 0 4px;color:#f8fafc}#voice{font-size:13px;margin-bottom:12px}
+.ok{color:#4ade80}.warn{color:#fbbf24}
+.card{background:#1e293b;border-radius:12px;padding:16px;margin:12px 0;border-left:6px solid #94a3b8}
+.card.LEARNING{border-color:#f59e0b}.card.LEARNED{border-color:#22c55e}.card.active{outline:3px solid #38bdf8}
+.tl{font-size:30px;margin:6px 0;cursor:pointer;color:#fde68a}.ip{font-size:18px;color:#38bdf8}.lit{font-size:14px;color:#cbd5e1;margin-top:4px}.arg{font-size:14px;color:#7dd3fc;background:#0c4a6e;border-radius:8px;padding:6px 10px;margin-top:8px}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.w{background:#0f172a;border-radius:8px;padding:6px 10px;text-align:center;cursor:pointer}
+.w .c{font-size:20px}.w .p{font-size:13px;color:#38bdf8}.w .g{font-size:12px;color:#cbd5e1}
+button{background:#0369a1;color:#fff;border:0;border-radius:8px;padding:8px 12px;margin:4px 4px 0 0;cursor:pointer;font-size:14px}
+button.rec{background:#b91c1c}button.st{background:#475569}
+#guide{background:#16a34a;font-size:18px;padding:12px 18px}#guide.run{background:#b91c1c}
+#panel{background:#1e293b;border-radius:12px;padding:14px;margin:12px 0;font-size:18px;min-height:28px}
+#panel.mic{background:#7f1d1d}
+#bar{height:8px;background:#334155;border-radius:4px;margin-top:8px;overflow:hidden;display:none}
+#bar div{height:100%;background:#f87171;width:0%}
+#dbg{font-size:12px;color:#64748b;margin-top:6px}
+.res{margin-top:8px;font-size:15px}
+.cmp{display:grid;gap:6px;margin-top:8px}
+.cmp .lbl{font-size:12px;color:#94a3b8}
+.row{display:flex;flex-wrap:wrap;gap:4px}
+.wd{font-size:20px;padding:2px 6px;border-radius:6px;background:#0f172a}/* 20261111:1000 Wort statt Zeichen */
+.wd.bad{background:#7f1d1d;color:#fecaca}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+#tabs button{background:#1e293b;border:1px solid #334155;color:#cbd5e1;margin:0;display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px}
+#tabs button small{font-size:11px;color:#64748b}
+#tabs button.on{background:#14532d;border-color:#4ade80;color:#fff}#tabs button.on small{color:#bbf7d0}
+#chinfo{font-size:13px;color:#94a3b8;margin:4px 0 0}
+.card .q{font-size:21px;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .q .hint{font-size:12px;color:#64748b;white-space:nowrap}
+.card .more{margin-top:8px;border-top:1px solid #334155;padding-top:8px}
+details{font-size:13px;color:#94a3b8;margin:8px 0}details b{color:#e2e8f0}/* 20261111:1000 NEU Lesehilfe Aussprache */
+label{display:inline-block;margin:2px 14px 2px 0}
+</style></head><body><div class="wrap">
+<a href="../" style="color:#94a3b8;font-size:14px;text-decoration:none">← Alle Sprachen</a>
+<h1>🇦🇷 Spanisch · Argentinien · Tango</h1>
+<div id="voice">Stimmen werden gesucht…</div>
+<label>Tempo: <input type="range" id="rate" min="0.4" max="1.2" step="0.1" value="0.8"> <span id="rv">0.8</span></label>
+<label>Pause (s): <input type="number" id="pause" min="2" max="30" value="10" style="width:50px"></label>
+<label>Pause nach Versuch (s): <input type="number" id="pause2" min="1" max="15" value="4" style="width:50px"></label>
+<label>Sprechzeit (s): <input type="number" id="win" min="3" max="20" value="7" style="width:50px"></label>
+<label>Schwelle %: <input type="number" id="thr" min="30" max="100" value="70" style="width:55px"></label>
+<details><summary>So liest du die Aussprachehilfe</summary>
+<b>GROSS</b> = betonte Silbe · <b>sch</b> = ll und y: am Río de la Plata „calle“ = KA-sche, „yo“ = scho (🇦🇷 typisch argentinisch) ·
+<b>ch</b> wie in „Bach“ = j und g vor e/i („eje“, „gira“) · <b>tsch</b> = ch („ocho“) · <b>s</b> immer scharf, auch für z und c vor e/i ·
+<b>b</b> = b und v · h ist stumm · <b>nj</b> = ñ · r einfach angetippt, <b>rr</b> und r am Wortanfang gerollt ·
+s am Silbenende wird in Buenos Aires oft nur gehaucht („más“ ≈ mah).
+</details>
+<div id="tabs"></div><div id="chinfo"></div>
+<div><button id="guide" onclick="toggleGuide()">▶ Kapitel geführt üben</button> <button id="listen" class="st" onclick="toggleGuide(true)">🎧 Nur anhören</button> <button class="st" onclick="micTest()">🎤 Mikrofon testen</button></div>
+<div id="panel">Wähle ein Kapitel und drücke „Kapitel geführt üben“. Alle Ansagen kommen gesprochen – du musst nichts lesen.</div>
+<div id="bar"><div></div></div>
+<div id="dbg"></div>
+<div id="list"></div></div>
+<script>
+// 20261128:1000 NEU Sprachobjekt Spanisch (Argentinien, Rioplatense)
+const LANG={
+code:"es-AR",            // Sprachausgabe + Spracherkennung
+key:"esar",              // Präfix für localStorage (eigener Lernstand je Sprache)
+flag:"🇦🇷",name:"Spanisch",
+voiceOk:v=>/es[-_]AR/i.test(v.lang)||/Argentin/i.test(v.name),   // passende Stimme
+voiceFallback:v=>/^es[-_](US|MX|419|CO|CL|UY)/i.test(v.lang)||/^es/i.test(v.lang), // notfalls Lateinamerika, dann irgendein Spanisch
+testPhrase:{es:"Hola, ¿cómo andás?",ip:"O-la, KO-mo an-DAS"}
+};
+const CHAPTERS=[
+{id:"clase",name:"Im Unterricht",info:"Was man in der Tango-Stunde und auf der Milonga sagt. 🇦🇷 markiert, was typisch argentinisch ist – vor allem „vos“ statt „tú“ (vos andás, vos tenés, buscá!)."},
+{id:"abrazo",name:"Abrazo & Haltung",info:"Umarmung, Achse, Haltung. In Argentinien sagt man zum Führen „marcar“, die Rollen heißen hier líder und seguidora."},
+{id:"caminar",name:"Caminata & Base",info:"Gehen ist die Grundlage. La base oder la salida básica ist der Grundschritt mit acht Schritten."},
+{id:"ocho",name:"Ocho & Cruzada",info:"Ocho vorwärts und rückwärts, die Cruzada, über Kreuz gehen (sistema cruzado) und paralleles System."},
+{id:"giro",name:"Molinete & Giro",info:"Die Folgende geht um den Führenden herum wie die Flügel einer Mühle (molino); der Führende dreht auf seiner Achse."},
+{id:"figuras",name:"Gancho, Corte & Co.",info:"Gancho, Corte, Sacada, Boleo, Parada und Adorno – was sie sind und wie sie gehen."},
+{id:"erklaeren",name:"So erkläre ich es",info:"Satzmuster: „Para hacer …, tengo que …: eso es …“ – Um … zu machen, muss ich …: das ist …"},
+{id:"spezial",name:"Spezialsätze",info:"Deine eigenen Sätze. Neue sagst du mir einfach, ich trage sie hier ein."}
+];
+// Sätze – hier neue ergänzen | 20261128:1000
+// Felder: id · ch Kapitel · de Deutsch · es Spanisch (Argentinien) · ip Aussprachehilfe · w Wörter [Wort, Aussprache, Bedeutung] · ar Hinweis, wenn typisch argentinisch
+const phrases=[
+// --- Im Unterricht
+{id:101,ch:"clase",de:"Hallo, wie geht's?",es:"Hola, ¿cómo andás?",ip:"O-la, KO-mo an-DAS",ar:"„andás“ ist die Vos-Form – in Spanien hieße es „¿cómo andas?“ oder „¿qué tal?“.",w:[["hola","O-la","hallo"],["cómo","KO-mo","wie"],["andás","an-DAS","gehst du (= geht's dir)"]]},
+{id:102,ch:"clase",de:"Freut mich, ich heiße Marc.",es:"Mucho gusto, me llamo Marc.",ip:"MU-tscho GUS-to, me SCHA-mo Marc",ar:"„ll“ klingt am Río de la Plata wie „sch“: SCHA-mo statt JA-mo.",w:[["mucho","MU-tscho","viel"],["gusto","GUS-to","Vergnügen"],["me","me","mich"],["llamo","SCHA-mo","nenne"],["Marc","Marc","Marc"]]},
+{id:103,ch:"clase",de:"Tanzen wir?",es:"¿Bailamos?",ip:"bai-LA-mos",w:[["bailamos","bai-LA-mos","tanzen wir"]]},
+{id:104,ch:"clase",de:"Ich bin Anfänger.",es:"Soy principiante.",ip:"soi prin-si-PJAN-te",w:[["soy","soi","ich bin"],["principiante","prin-si-PJAN-te","Anfänger"]]},
+{id:105,ch:"clase",de:"Zeigst du es mir noch einmal?",es:"¿Me lo mostrás otra vez?",ip:"me lo mos-TRAS O-tra BES",ar:"„mostrás“ ist die Vos-Form (statt „muestras“).",w:[["me","me","mir"],["lo","lo","es"],["mostrás","mos-TRAS","zeigst du"],["otra vez","O-tra BES","noch einmal"]]},
+{id:106,ch:"clase",de:"Langsamer, bitte.",es:"Más despacio, por favor.",ip:"mas des-PA-sjo, por fa-BOR",w:[["más","mas","mehr"],["despacio","des-PA-sjo","langsam"],["por favor","por fa-BOR","bitte"]]},
+{id:107,ch:"clase",de:"Ich verstehe den Schritt nicht.",es:"No entiendo el paso.",ip:"no en-TJEN-do el PA-so",w:[["no","no","nicht"],["entiendo","en-TJEN-do","ich verstehe"],["el paso","el PA-so","den Schritt"]]},
+{id:108,ch:"clase",de:"Entschuldigung, ich bin dir auf den Fuß getreten!",es:"¡Perdón, te pisé!",ip:"per-DON, te pi-SE",w:[["perdón","per-DON","Entschuldigung"],["te","te","dich"],["pisé","pi-SE","ich trat"]]},
+{id:109,ch:"clase",de:"Danke für den Tanz.",es:"Gracias por el baile.",ip:"GRA-sjas por el BAI-le",ar:"Auf der Milonga heißt ein „gracias“ zwischen zwei Stücken: ich möchte aufhören. Also erst am Ende der Tanda sagen.",w:[["gracias","GRA-sjas","danke"],["por","por","für"],["el baile","el BAI-le","den Tanz"]]},
+{id:110,ch:"clase",de:"Los, wir gehen zur Milonga.",es:"Dale, vamos a la milonga.",ip:"DA-le, BA-mos a la mi-LON-ga",ar:"„dale“ = los, okay, mach – überall in Argentinien zu hören.",w:[["dale","DA-le","los, okay"],["vamos","BA-mos","gehen wir"],["a la milonga","a la mi-LON-ga","zur Milonga (Tanzabend)"]]},
+{id:111,ch:"clase",de:"Hey, das war super!",es:"¡Che, estuvo bárbaro!",ip:"tsche, es-TU-bo BAR-ba-ro",ar:"„che“ (hey) und „bárbaro“ (super) sind typisch argentinisch.",w:[["che","tsche","hey"],["estuvo","es-TU-bo","war"],["bárbaro","BAR-ba-ro","super"]]},
+{id:112,ch:"clase",de:"Auf der Milonga fordert man mit einem Blick auf.",es:"En la milonga se invita con la mirada: es el cabeceo.",ip:"en la mi-LON-ga se in-BI-ta kon la mi-RA-da: es el ka-be-SE-o",ar:"Cabeceo: Blickkontakt und kurzes Nicken – der argentinische Brauch zum Auffordern.",w:[["en la milonga","en la mi-LON-ga","auf der Milonga"],["se invita","se in-BI-ta","man fordert auf"],["con la mirada","kon la mi-RA-da","mit dem Blick"],["es el cabeceo","es el ka-be-SE-o","das ist der Cabeceo"]]},
+// --- Abrazo & Haltung
+{id:201,ch:"abrazo",de:"Die Umarmung ist die Grundlage des Tangos.",es:"El abrazo es la base del tango.",ip:"el a-BRA-so es la BA-se del TAN-go",w:[["el abrazo","el a-BRA-so","die Umarmung"],["es","es","ist"],["la base","la BA-se","die Grundlage"],["del tango","del TAN-go","des Tangos"]]},
+{id:202,ch:"abrazo",de:"Stell dich aufrecht hin, die Brust nach vorn.",es:"Parate derecho, con el pecho hacia adelante.",ip:"pa-RA-te de-RE-tscho, kon el PE-tscho A-sja a-de-LAN-te",ar:"„parate“ ist der Vos-Imperativ (statt „párate“).",w:[["parate","pa-RA-te","stell dich"],["derecho","de-RE-tscho","gerade, aufrecht"],["con el pecho","kon el PE-tscho","mit der Brust"],["hacia adelante","A-sja a-de-LAN-te","nach vorn"]]},
+{id:203,ch:"abrazo",de:"Das Gewicht liegt auf dem vorderen Teil des Fußes.",es:"El peso está en la parte delantera del pie.",ip:"el PE-so es-TA en la PAR-te de-lan-TE-ra del PJE",w:[["el peso","el PE-so","das Gewicht"],["está","es-TA","ist, liegt"],["en la parte delantera","en la PAR-te de-lan-TE-ra","im vorderen Teil"],["del pie","del PJE","des Fußes"]]},
+{id:204,ch:"abrazo",de:"Such deine Achse.",es:"Buscá tu eje.",ip:"bus-KA tu E-che",ar:"„buscá“ ist der Vos-Imperativ (statt „busca“). Das Wort „eje“ (Achse) hörst du im Unterricht ständig.",w:[["buscá","bus-KA","such"],["tu","tu","deine"],["eje","E-che","Achse"]]},
+{id:205,ch:"abrazo",de:"Die Schultern bleiben locker und unten.",es:"Los hombros quedan relajados y abajo.",ip:"los OM-bros KE-dan re-la-CHA-dos i a-BA-cho",w:[["los hombros","los OM-bros","die Schultern"],["quedan","KE-dan","bleiben"],["relajados","re-la-CHA-dos","entspannt"],["y abajo","i a-BA-cho","und unten"]]},
+{id:206,ch:"abrazo",de:"Die rechte Hand des Führenden liegt auf dem Rücken der Folgenden.",es:"La mano derecha del líder va en la espalda de la seguidora.",ip:"la MA-no de-RE-tscha del LI-der ba en la es-PAL-da de la se-gi-DO-ra",w:[["la mano derecha","la MA-no de-RE-tscha","die rechte Hand"],["del líder","del LI-der","des Führenden"],["va","ba","geht, kommt"],["en la espalda","en la es-PAL-da","auf den Rücken"],["de la seguidora","de la se-gi-DO-ra","der Folgenden"]]},
+{id:207,ch:"abrazo",de:"Wir atmen zusammen, bevor wir losgehen.",es:"Respiramos juntos antes de salir.",ip:"res-pi-RA-mos CHUN-tos AN-tes de sa-LIR",w:[["respiramos","res-pi-RA-mos","wir atmen"],["juntos","CHUN-tos","zusammen"],["antes de","AN-tes de","bevor"],["salir","sa-LIR","losgehen"]]},
+{id:208,ch:"abrazo",de:"Der Führende führt mit dem Oberkörper, nicht mit den Armen.",es:"El líder marca con el torso, no con los brazos.",ip:"el LI-der MAR-ka kon el TOR-so, no kon los BRA-sos",ar:"„marcar“ = führen, so sagt man im argentinischen Tango-Unterricht.",w:[["el líder","el LI-der","der Führende"],["marca","MAR-ka","führt (markiert)"],["con el torso","kon el TOR-so","mit dem Oberkörper"],["no con los brazos","no kon los BRA-sos","nicht mit den Armen"]]},
+// --- Caminata & Base
+{id:301,ch:"caminar",de:"Tango tanzen heißt zuerst gehen.",es:"Bailar tango es, primero, caminar.",ip:"bai-LAR TAN-go es, pri-ME-ro, ka-mi-NAR",w:[["bailar tango","bai-LAR TAN-go","Tango tanzen"],["es","es","ist"],["primero","pri-ME-ro","zuerst"],["caminar","ka-mi-NAR","gehen"]]},
+{id:302,ch:"caminar",de:"Um vorwärts zu gehen, drückst du dich vom Standbein ab.",es:"Para caminar hacia adelante, te empujás desde la pierna de apoyo.",ip:"PA-ra ka-mi-NAR A-sja a-de-LAN-te, te em-pu-CHAS DES-de la PJER-na de a-PO-scho",ar:"„empujás“ ist die Vos-Form; „apoyo“ mit „sch“ gesprochen.",w:[["para caminar","PA-ra ka-mi-NAR","um zu gehen"],["hacia adelante","A-sja a-de-LAN-te","nach vorn"],["te empujás","te em-pu-CHAS","drückst du dich"],["desde","DES-de","von … aus"],["la pierna de apoyo","la PJER-na de a-PO-scho","das Standbein"]]},
+{id:303,ch:"caminar",de:"Beim Rückwärtsgehen streckt die Folgende das Bein weit nach hinten.",es:"Al caminar hacia atrás, la seguidora estira la pierna bien atrás.",ip:"al ka-mi-NAR A-sja a-TRAS, la se-gi-DO-ra es-TI-ra la PJER-na bjen a-TRAS",w:[["al caminar","al ka-mi-NAR","beim Gehen"],["hacia atrás","A-sja a-TRAS","nach hinten"],["la seguidora","la se-gi-DO-ra","die Folgende"],["estira","es-TI-ra","streckt"],["la pierna","la PJER-na","das Bein"],["bien atrás","bjen a-TRAS","weit nach hinten"]]},
+{id:304,ch:"caminar",de:"Die Füße streichen über den Boden.",es:"Los pies acarician el piso.",ip:"los PJES a-ka-RI-sjan el PI-so",ar:"„piso“ = Boden; in Spanien sagt man eher „suelo“.",w:[["los pies","los PJES","die Füße"],["acarician","a-ka-RI-sjan","streicheln"],["el piso","el PI-so","den Boden"]]},
+{id:305,ch:"caminar",de:"Die Base hat acht Schritte.",es:"La base tiene ocho pasos.",ip:"la BA-se TJE-ne O-tscho PA-sos",ar:"„la base“ oder „la salida básica“ heißt der Grundschritt im argentinischen Unterricht.",w:[["la base","la BA-se","der Grundschritt"],["tiene","TJE-ne","hat"],["ocho","O-tscho","acht"],["pasos","PA-sos","Schritte"]]},
+{id:306,ch:"caminar",de:"Der Führende macht einen Schritt zurück und dann einen Seitschritt nach links.",es:"El líder da un paso atrás y después un paso al costado a la izquierda.",ip:"el LI-der da un PA-so a-TRAS i des-PUES un PA-so al kos-TA-do a la is-KJER-da",ar:"„al costado“ = zur Seite, in Argentinien sehr gebräuchlich.",w:[["el líder","el LI-der","der Führende"],["da un paso","da un PA-so","macht einen Schritt"],["atrás","a-TRAS","zurück"],["y después","i des-PUES","und danach"],["al costado","al kos-TA-do","zur Seite"],["a la izquierda","a la is-KJER-da","nach links"]]},
+{id:307,ch:"caminar",de:"Im fünften Schritt kommt die Folgende in die Cruzada.",es:"En el quinto paso, la seguidora llega a la cruzada.",ip:"en el KIN-to PA-so, la se-gi-DO-ra SCHE-ga a la kru-SA-da",w:[["en el quinto paso","en el KIN-to PA-so","im fünften Schritt"],["la seguidora","la se-gi-DO-ra","die Folgende"],["llega","SCHE-ga","kommt an"],["a la cruzada","a la kru-SA-da","in die Kreuzposition"]]},
+{id:308,ch:"caminar",de:"Wir schließen mit den Füßen zusammen.",es:"Cerramos con los pies juntos.",ip:"se-RRA-mos kon los PJES CHUN-tos",w:[["cerramos","se-RRA-mos","wir schließen"],["con los pies","kon los PJES","mit den Füßen"],["juntos","CHUN-tos","zusammen"]]},
+// --- Ocho & Cruzada
+{id:401,ch:"ocho",de:"Der Ocho ist eine Acht, die die Folgende auf den Boden zeichnet.",es:"El ocho es la figura de un ocho que la seguidora dibuja en el piso.",ip:"el O-tscho es la fi-GU-ra de un O-tscho ke la se-gi-DO-ra di-BU-cha en el PI-so",w:[["el ocho","el O-tscho","die Acht"],["es la figura","es la fi-GU-ra","ist die Figur"],["de un ocho","de un O-tscho","einer Acht"],["que","ke","die"],["la seguidora","la se-gi-DO-ra","die Folgende"],["dibuja","di-BU-cha","zeichnet"],["en el piso","en el PI-so","auf den Boden"]]},
+{id:402,ch:"ocho",de:"Beim Ocho vorwärts dreht sie auf dem Standbein und kreuzt vorne.",es:"Para el ocho adelante, pivotea sobre la pierna de apoyo y cruza por delante.",ip:"PA-ra el O-tscho a-de-LAN-te, pi-bo-TE-a SO-bre la PJER-na de a-PO-scho i KRU-sa por de-LAN-te",w:[["para el ocho adelante","PA-ra el O-tscho a-de-LAN-te","für den Ocho vorwärts"],["pivotea","pi-bo-TE-a","dreht (auf der Stelle)"],["sobre la pierna de apoyo","SO-bre la PJER-na de a-PO-scho","auf dem Standbein"],["y cruza","i KRU-sa","und kreuzt"],["por delante","por de-LAN-te","vorne"]]},
+{id:403,ch:"ocho",de:"Beim Ocho rückwärts dreht sie und geht nach hinten.",es:"Para el ocho atrás, pivotea y camina hacia atrás.",ip:"PA-ra el O-tscho a-TRAS, pi-bo-TE-a i ka-MI-na A-sja a-TRAS",w:[["para el ocho atrás","PA-ra el O-tscho a-TRAS","für den Ocho rückwärts"],["pivotea","pi-bo-TE-a","dreht"],["y camina","i ka-MI-na","und geht"],["hacia atrás","A-sja a-TRAS","nach hinten"]]},
+{id:404,ch:"ocho",de:"Die Folgende dreht die Hüfte, die Brust bleibt beim Führenden.",es:"La seguidora disocia: la cadera gira, el pecho queda con el líder.",ip:"la se-gi-DO-ra di-SO-sja: la ka-DE-ra CHI-ra, el PE-tscho KE-da kon el LI-der",w:[["la seguidora","la se-gi-DO-ra","die Folgende"],["disocia","di-SO-sja","dissoziiert (trennt Ober- und Unterkörper)"],["la cadera","la ka-DE-ra","die Hüfte"],["gira","CHI-ra","dreht sich"],["el pecho","el PE-tscho","die Brust"],["queda con el líder","KE-da kon el LI-der","bleibt beim Führenden"]]},
+{id:405,ch:"ocho",de:"Die Cruzada: Die Folgende kreuzt den linken Fuß vor den rechten.",es:"La cruzada: la seguidora cruza el pie izquierdo delante del derecho.",ip:"la kru-SA-da: la se-gi-DO-ra KRU-sa el PJE is-KJER-do de-LAN-te del de-RE-tscho",w:[["la cruzada","la kru-SA-da","die Kreuzposition"],["la seguidora","la se-gi-DO-ra","die Folgende"],["cruza","KRU-sa","kreuzt"],["el pie izquierdo","el PJE is-KJER-do","den linken Fuß"],["delante del derecho","de-LAN-te del de-RE-tscho","vor den rechten"]]},
+{id:406,ch:"ocho",de:"Über Kreuz gehen: Beide gehen im gekreuzten System.",es:"Caminar en cruzado: los dos caminan en sistema cruzado.",ip:"ka-mi-NAR en kru-SA-do: los dos ka-MI-nan en sis-TE-ma kru-SA-do",w:[["caminar en cruzado","ka-mi-NAR en kru-SA-do","über Kreuz gehen"],["los dos","los dos","beide"],["caminan","ka-MI-nan","gehen"],["en sistema cruzado","en sis-TE-ma kru-SA-do","im gekreuzten System"]]},
+{id:407,ch:"ocho",de:"Im parallelen System geht ihr wie im Spiegel.",es:"En sistema paralelo, ustedes caminan como en un espejo.",ip:"en sis-TE-ma pa-ra-LE-lo, us-TE-des ka-MI-nan KO-mo en un es-PE-cho",ar:"In Argentinien gibt es kein „vosotros“: „ihr“ heißt immer „ustedes“.",w:[["en sistema paralelo","en sis-TE-ma pa-ra-LE-lo","im parallelen System"],["ustedes","us-TE-des","ihr"],["caminan","ka-MI-nan","geht"],["como en un espejo","KO-mo en un es-PE-cho","wie in einem Spiegel"]]},
+// --- Molinete & Giro
+{id:501,ch:"giro",de:"Beim Molinete geht die Folgende um den Führenden herum wie eine Mühle.",es:"En el molinete, la seguidora camina alrededor del líder como un molino.",ip:"en el mo-li-NE-te, la se-gi-DO-ra ka-MI-na al-re-de-DOR del LI-der KO-mo un mo-LI-no",w:[["en el molinete","en el mo-li-NE-te","beim Molinete"],["la seguidora","la se-gi-DO-ra","die Folgende"],["camina","ka-MI-na","geht"],["alrededor del líder","al-re-de-DOR del LI-der","um den Führenden herum"],["como un molino","KO-mo un mo-LI-no","wie eine Mühle"]]},
+{id:502,ch:"giro",de:"Die Schritte sind: vor, zur Seite, zurück, zur Seite.",es:"Los pasos son: adelante, al costado, atrás, al costado.",ip:"los PA-sos son: a-de-LAN-te, al kos-TA-do, a-TRAS, al kos-TA-do",ar:"„al costado“ = zur Seite, typisch für den Unterricht in Buenos Aires.",w:[["los pasos son","los PA-sos son","die Schritte sind"],["adelante","a-de-LAN-te","vorwärts"],["al costado","al kos-TA-do","zur Seite"],["atrás","a-TRAS","rückwärts"]]},
+{id:503,ch:"giro",de:"Der Führende dreht auf der Stelle, auf seiner Achse.",es:"El líder gira en el lugar, sobre su eje.",ip:"el LI-der CHI-ra en el lu-GAR, SO-bre su E-che",w:[["el líder","el LI-der","der Führende"],["gira","CHI-ra","dreht sich"],["en el lugar","en el lu-GAR","auf der Stelle"],["sobre su eje","SO-bre su E-che","auf seiner Achse"]]},
+{id:504,ch:"giro",de:"Während er dreht, kann der Führende mit dem Fuß einen Lápiz zeichnen.",es:"Mientras gira, el líder puede dibujar un lápiz con el pie.",ip:"MJEN-tras CHI-ra, el LI-der PWE-de di-bu-CHAR un LA-pis kon el PJE",w:[["mientras gira","MJEN-tras CHI-ra","während er dreht"],["el líder","el LI-der","der Führende"],["puede","PWE-de","kann"],["dibujar","di-bu-CHAR","zeichnen"],["un lápiz","un LA-pis","einen Bleistift (Kreis mit dem Fuß)"],["con el pie","kon el PJE","mit dem Fuß"]]},
+{id:505,ch:"giro",de:"Giro heißt Drehung.",es:"Giro quiere decir vuelta.",ip:"CHI-ro KJE-re de-SIR BWEL-ta",w:[["giro","CHI-ro","Giro"],["quiere decir","KJE-re de-SIR","bedeutet"],["vuelta","BWEL-ta","Drehung"]]},
+// --- Gancho, Corte & Co.
+{id:601,ch:"figuras",de:"Für einen Gancho hakt die Folgende ihr Bein um das Bein des Führenden.",es:"Para hacer un gancho, la seguidora engancha su pierna en la pierna del líder.",ip:"PA-ra a-SER un GAN-tscho, la se-gi-DO-ra en-GAN-tscha su PJER-na en la PJER-na del LI-der",w:[["para hacer un gancho","PA-ra a-SER un GAN-tscho","um einen Gancho (Haken) zu machen"],["la seguidora","la se-gi-DO-ra","die Folgende"],["engancha","en-GAN-tscha","hakt ein"],["su pierna","su PJER-na","ihr Bein"],["en la pierna del líder","en la PJER-na del LI-der","am Bein des Führenden"]]},
+{id:602,ch:"figuras",de:"Das Knie bleibt locker, das Bein bewegt sich von allein.",es:"La rodilla queda suelta, la pierna se mueve sola.",ip:"la ro-DI-scha KE-da SWEL-ta, la PJER-na se MWE-be SO-la",w:[["la rodilla","la ro-DI-scha","das Knie"],["queda suelta","KE-da SWEL-ta","bleibt locker"],["la pierna","la PJER-na","das Bein"],["se mueve","se MWE-be","bewegt sich"],["sola","SO-la","allein"]]},
+{id:603,ch:"figuras",de:"Der Führende lässt Platz und gibt den Impuls.",es:"El líder deja espacio y da el impulso.",ip:"el LI-der DE-cha es-PA-sjo i da el im-PUL-so",w:[["el líder","el LI-der","der Führende"],["deja espacio","DE-cha es-PA-sjo","lässt Platz"],["y da","i da","und gibt"],["el impulso","el im-PUL-so","den Impuls"]]},
+{id:604,ch:"figuras",de:"Der Corte ist eine plötzliche Pause: Wir schneiden die Bewegung ab.",es:"El corte es una pausa repentina: cortamos el movimiento.",ip:"el KOR-te es U-na PAU-sa re-pen-TI-na: kor-TA-mos el mo-bi-MJEN-to",w:[["el corte","el KOR-te","der Schnitt"],["es una pausa","es U-na PAU-sa","ist eine Pause"],["repentina","re-pen-TI-na","plötzlich"],["cortamos","kor-TA-mos","wir schneiden ab"],["el movimiento","el mo-bi-MJEN-to","die Bewegung"]]},
+{id:605,ch:"figuras",de:"Bei der Sacada nimmt dein Fuß den Platz vom Fuß deines Partners ein.",es:"En la sacada, tu pie ocupa el lugar del pie de tu pareja.",ip:"en la sa-KA-da, tu PJE o-KU-pa el lu-GAR del PJE de tu pa-RE-cha",w:[["en la sacada","en la sa-KA-da","bei der Sacada (Herausnehmen)"],["tu pie","tu PJE","dein Fuß"],["ocupa","o-KU-pa","nimmt ein"],["el lugar","el lu-GAR","den Platz"],["del pie","del PJE","des Fußes"],["de tu pareja","de tu pa-RE-cha","deines Partners"]]},
+{id:606,ch:"figuras",de:"Beim Boleo fliegt das Bein durch den Richtungswechsel.",es:"En el boleo, la pierna sale volando por el cambio de dirección.",ip:"en el bo-LE-o, la PJER-na SA-le bo-LAN-do por el KAM-bjo de di-rek-SJON",w:[["en el boleo","en el bo-LE-o","beim Boleo (Schwung)"],["la pierna","la PJER-na","das Bein"],["sale volando","SA-le bo-LAN-do","fliegt los"],["por el cambio","por el KAM-bjo","durch den Wechsel"],["de dirección","de di-rek-SJON","der Richtung"]]},
+{id:607,ch:"figuras",de:"Bei der Parada stoppt der Führende den Fuß der Folgenden mit seinem Fuß.",es:"En la parada, el líder frena el pie de la seguidora con su pie.",ip:"en la pa-RA-da, el LI-der FRE-na el PJE de la se-gi-DO-ra kon su PJE",w:[["en la parada","en la pa-RA-da","bei der Parada (Halt)"],["el líder","el LI-der","der Führende"],["frena","FRE-na","bremst"],["el pie de la seguidora","el PJE de la se-gi-DO-ra","den Fuß der Folgenden"],["con su pie","kon su PJE","mit seinem Fuß"]]},
+{id:608,ch:"figuras",de:"Dann kann die Folgende eine Verzierung machen.",es:"Entonces la seguidora puede hacer un adorno.",ip:"en-TON-ses la se-gi-DO-ra PWE-de a-SER un a-DOR-no",w:[["entonces","en-TON-ses","dann"],["la seguidora","la se-gi-DO-ra","die Folgende"],["puede hacer","PWE-de a-SER","kann machen"],["un adorno","un a-DOR-no","eine Verzierung"]]},
+// --- So erkläre ich es: Para hacer …, tengo que …: eso es …
+{id:701,ch:"erklaeren",de:"Um einen Ocho zu machen, muss ich auf meiner Achse drehen und kreuzen: Das ist ein Ocho.",es:"Para hacer un ocho, tengo que pivotear sobre mi eje y cruzar: eso es un ocho.",ip:"PA-ra a-SER un O-tscho, TEN-go ke pi-bo-te-AR SO-bre mi E-che i kru-SAR: E-so es un O-tscho",w:[["para hacer un ocho","PA-ra a-SER un O-tscho","um einen Ocho zu machen"],["tengo que","TEN-go ke","muss ich"],["pivotear","pi-bo-te-AR","drehen"],["sobre mi eje","SO-bre mi E-che","auf meiner Achse"],["y cruzar","i kru-SAR","und kreuzen"],["eso es un ocho","E-so es un O-tscho","das ist ein Ocho"]]},
+{id:702,ch:"erklaeren",de:"Um einen Molinete zu machen, muss ich um meinen Partner herumgehen: Das ist ein Molinete.",es:"Para hacer un molinete, tengo que caminar alrededor de mi pareja: eso es un molinete.",ip:"PA-ra a-SER un mo-li-NE-te, TEN-go ke ka-mi-NAR al-re-de-DOR de mi pa-RE-cha: E-so es un mo-li-NE-te",w:[["para hacer un molinete","PA-ra a-SER un mo-li-NE-te","um einen Molinete zu machen"],["tengo que","TEN-go ke","muss ich"],["caminar","ka-mi-NAR","gehen"],["alrededor de mi pareja","al-re-de-DOR de mi pa-RE-cha","um meinen Partner herum"],["eso es un molinete","E-so es un mo-li-NE-te","das ist ein Molinete"]]},
+{id:703,ch:"erklaeren",de:"Um einen Gancho zu machen, muss ich das Knie locker lassen und das Bein einhaken: Das ist ein Gancho.",es:"Para hacer un gancho, tengo que aflojar la rodilla y enganchar la pierna: eso es un gancho.",ip:"PA-ra a-SER un GAN-tscho, TEN-go ke a-flo-CHAR la ro-DI-scha i en-gan-TSCHAR la PJER-na: E-so es un GAN-tscho",w:[["para hacer un gancho","PA-ra a-SER un GAN-tscho","um einen Gancho zu machen"],["tengo que","TEN-go ke","muss ich"],["aflojar la rodilla","a-flo-CHAR la ro-DI-scha","das Knie lockern"],["y enganchar la pierna","i en-gan-TSCHAR la PJER-na","und das Bein einhaken"],["eso es un gancho","E-so es un GAN-tscho","das ist ein Gancho"]]},
+{id:704,ch:"erklaeren",de:"Um ins Kreuzsystem zu wechseln, verlagere ich das Gewicht und du nicht.",es:"Para pasar al cruzado, yo cambio el peso y vos no.",ip:"PA-ra pa-SAR al kru-SA-do, scho KAM-bjo el PE-so i bos no",ar:"„vos“ statt „tú“, und „yo“ klingt in Buenos Aires wie „scho“.",w:[["para pasar","PA-ra pa-SAR","um zu wechseln"],["al cruzado","al kru-SA-do","ins Kreuzsystem"],["yo","scho","ich"],["cambio el peso","KAM-bjo el PE-so","wechsle das Gewicht"],["y vos no","i bos no","und du nicht"]]},
+{id:705,ch:"erklaeren",de:"Um einen Corte zu machen, muss ich mitten in der Bewegung anhalten: Das ist ein Corte.",es:"Para hacer un corte, tengo que parar en medio del movimiento: eso es un corte.",ip:"PA-ra a-SER un KOR-te, TEN-go ke pa-RAR en ME-djo del mo-bi-MJEN-to: E-so es un KOR-te",w:[["para hacer un corte","PA-ra a-SER un KOR-te","um einen Corte zu machen"],["tengo que","TEN-go ke","muss ich"],["parar","pa-RAR","anhalten"],["en medio del movimiento","en ME-djo del mo-bi-MJEN-to","mitten in der Bewegung"],["eso es un corte","E-so es un KOR-te","das ist ein Corte"]]},
+{id:706,ch:"erklaeren",de:"Um die Base zu tanzen, muss ich die acht Schritte kennen: Das ist die Salida básica.",es:"Para bailar la base, tengo que saber los ocho pasos: eso es la salida básica.",ip:"PA-ra bai-LAR la BA-se, TEN-go ke sa-BER los O-tscho PA-sos: E-so es la sa-LI-da BA-si-ka",w:[["para bailar la base","PA-ra bai-LAR la BA-se","um die Base zu tanzen"],["tengo que saber","TEN-go ke sa-BER","muss ich kennen"],["los ocho pasos","los O-tscho PA-sos","die acht Schritte"],["eso es","E-so es","das ist"],["la salida básica","la sa-LI-da BA-si-ka","der Grundschritt"]]},
+{id:707,ch:"erklaeren",de:"Um gut zu führen, musst du mit der Brust klar sein.",es:"Para marcar bien, tenés que ser claro con el pecho.",ip:"PA-ra mar-KAR bjen, te-NES ke ser KLA-ro kon el PE-tscho",ar:"„tenés“ ist die Vos-Form (statt „tienes“); „marcar“ = führen.",w:[["para marcar bien","PA-ra mar-KAR bjen","um gut zu führen"],["tenés que","te-NES ke","musst du"],["ser claro","ser KLA-ro","klar sein"],["con el pecho","kon el PE-tscho","mit der Brust"]]},
+// --- Spezialsätze
+{id:801,ch:"spezial",de:"Ich liebe Tango.",es:"Me encanta el tango.",ip:"me en-KAN-ta el TAN-go",w:[["me encanta","me en-KAN-ta","ich liebe (mir gefällt sehr)"],["el tango","el TAN-go","den Tango"]]},
+{id:802,ch:"spezial",de:"Ich komme aus Hamburg und lerne Tango.",es:"Soy de Hamburgo y estoy aprendiendo tango.",ip:"soi de am-BUR-go i es-TOI a-pren-DJEN-do TAN-go",w:[["soy de Hamburgo","soi de am-BUR-go","ich bin aus Hamburg"],["y","i","und"],["estoy aprendiendo","es-TOI a-pren-DJEN-do","ich lerne gerade"],["tango","TAN-go","Tango"]]}
+];
+const MAX_TRIES=3;
+const ST={NONE:"Noch zu lernen",LEARNING:"Lernen",LEARNED:"Gelernt"},CY={NONE:"LEARNING",LEARNING:"LEARNED",LEARNED:"NONE"};
+let status={};try{status=JSON.parse(localStorage.getItem(LANG.key+"Status")||"{}")}catch(e){}
+let tlVoice=null,deVoice=null,running=false,curRec=null,actx=null,stopListen=null;
+let chap="clase";try{const c=localStorage.getItem(LANG.key+"Chap");if(CHAPTERS.some(x=>x.id===c))chap=c}catch(e){}
+const shown=new Set();
+const cur=()=>phrases.filter(p=>p.ch===chap);
+const byId=id=>phrases.find(x=>x.id===id);
+// 20261111:1000 GEÄNDERT Funktion findVoice(): zuerst es-AR-Stimme, sonst Lateinamerika, sonst irgendein Spanisch mit Warnung
+function findVoice(){const all=speechSynthesis.getVoices();
+const ok=all.filter(LANG.voiceOk),fb=all.filter(LANG.voiceFallback);
+tlVoice=ok.find(x=>/Google/.test(x.name))||ok[0]||fb[0]||null;
+const de=all.filter(x=>/^de/i.test(x.lang));deVoice=de.find(x=>/Google/.test(x.name))||de[0]||null;
+const el=document.getElementById("voice"),exact=tlVoice&&ok.includes(tlVoice);el.className=exact?"ok":"warn";
+el.textContent=(exact?"✓ "+LANG.name+": "+tlVoice.name:tlVoice?"⚠ Nur "+tlVoice.name+" ("+tlVoice.lang+") – kein argentinischer Akzent":"⚠ Keine spanische Stimme – bitte Chrome nutzen")+" | "+(deVoice?"✓ Deutsch: "+deVoice.name:"⚠ Keine deutsche Stimme")}
+speechSynthesis.onvoiceschanged=findVoice;setTimeout(findVoice,500);
+const rate=document.getElementById("rate");rate.oninput=()=>document.getElementById("rv").textContent=rate.value;
+function say(t,lang){return new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang=lang;
+u.rate=lang==="de-DE"?1.0:parseFloat(rate.value);const v=lang==="de-DE"?deVoice:tlVoice;if(v)u.voice=v;
+u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+const de=t=>say(t,"de-DE");
+const tl=t=>say(t,LANG.code);
+function speak(t){speechSynthesis.cancel();tl(t)}
+function speakId(id,wi){const p=byId(id);if(p)speak(wi==null?p.es:p.w[wi][0])} // 20261111:1000 NEU: kein Text im onclick (Apostrophe)
+const wait=s=>new Promise(r=>setTimeout(r,s*1000));
+function beep(f=880,d=0.25){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.25,actx.currentTime);o.start();o.stop(actx.currentTime+d)}catch(e){}return wait(d+0.15)}
+function panel(h,mic){const p=document.getElementById("panel");p.innerHTML=h;p.className=mic?"mic":""}
+function dbg(t){document.getElementById("dbg").textContent=t}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 20261111:1000 GEÄNDERT Funktion norm()/words()/score(): Wörter vergleichen, Akzente und Satzzeichen egal
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\p{L}\p{N}\s-]/gu," ").trim();
+const words=s=>norm(s).split(/[\s-]+/).filter(Boolean);
+function score(heard,target){const a=words(heard),b=words(target);if(!b.length)return 0;const pool=[...a];let hit=0;
+for(const w of b){const i=pool.indexOf(w);if(i>=0){hit++;pool.splice(i,1)}}return Math.round(hit/b.length*100)}
+// 20261111:1000 GEÄNDERT Funktion rowHTML(): Originalwörter zeigen, rot wenn im anderen Satz nicht vorhanden
+function rowHTML(t,other){const o=words(other);return '<div class="row">'+t.trim().split(/\s+/).filter(Boolean).map(x=>{const n=words(x);
+return '<span class="wd'+(n.every(k=>o.includes(k))?'':' bad')+'">'+esc(x)+'</span>'}).join('')+'</div>'}
+function heardHTML(txt,p){if(!txt)return "";
+return '<div class="cmp"><div class="lbl">Du hast gesagt (rot = passt nicht):</div>'+rowHTML(txt,p.es)+
+'<div class="lbl">Richtig wäre (rot = fehlte bei dir):</div>'+rowHTML(p.es,txt)+'</div>'}
+const ERR={"not-allowed":"Das Mikrofon ist blockiert. Bitte links neben der Adresse auf das Symbol tippen, dann Berechtigungen, und das Mikrofon erlauben.",
+"service-not-allowed":"Die Spracherkennung ist blockiert. Bitte die Seite in Chrome öffnen und das Mikrofon erlauben.",
+"audio-capture":"Es wurde kein Mikrofon gefunden.","network":"Die Spracherkennung braucht eine Internetverbindung.",
+"language-not-supported":"Die Spracherkennung kann kein argentinisches Spanisch. Bitte Chrome nutzen."}; // 20261111:1000 NEU language-not-supported
+// Funktion listen(): festes Sprechfenster, Neustart bei vorzeitigem Ende, 1,5 s Stille nach Sprache -> fertig (wie Chinesisch)
+function listen(p){return new Promise(res=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){res({txt:"",best:-1,err:"nosr"});return}
+const winS=Math.max(3,parseInt(document.getElementById("win").value)||7,Math.ceil(words(p.es).length*0.7)+2),t0=Date.now();
+let finals="",interim="",finished=false,fatal=null,silenceT=null,starts=0;
+const bar=document.getElementById("bar"),fill=bar.firstElementChild;bar.style.display="block";
+const tick=setInterval(()=>{fill.style.width=Math.min(100,(Date.now()-t0)/(winS*10))+"%"},100);
+const endT=setTimeout(()=>finish(),winS*1000);
+function finish(){if(finished)return;finished=true;clearInterval(tick);clearTimeout(endT);clearTimeout(silenceT);
+bar.style.display="none";fill.style.width="0%";stopListen=null;try{curRec&&curRec.abort()}catch(e){}
+const txt=(finals+" "+interim).replace(/\s+/g," ").trim();res({txt,best:txt?score(txt,p.es):0,err:fatal})} // 20261111:1000 Leerzeichen zwischen Teilergebnissen
+stopListen=finish;
+function start(){if(finished)return;starts++;const r=new SR();curRec=r;r.lang=LANG.code;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+r.onresult=e=>{interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finals+=" "+t;else interim+=t}
+dbg("Höre: "+(finals+" "+interim).trim());clearTimeout(silenceT);silenceT=setTimeout(()=>finish(),1500)};
+r.onerror=e=>{dbg("Erkennung: "+e.error+" (Start "+starts+")");if(ERR[e.error]){fatal=e.error;finish()}};
+r.onend=()=>{if(finished)return;if(finals.trim()||interim){finish();return}
+if(Date.now()-t0<winS*1000-500)setTimeout(start,200);else finish()};
+try{r.start()}catch(e){dbg("Start-Fehler: "+e.message);setTimeout(start,300)}}
+start()})}
+async function record(id){const p=byId(id);const out=document.getElementById("r"+id);out.textContent="🎙 Sprich jetzt…";
+await beep();await wait(0.3);const {txt,best,err}=await listen(p);await beep(440,0.15);
+out.innerHTML=best<0?"Spracherkennung nur in Chrome.":err?ERR[err]:"Treffer: <b>"+best+"%</b> "+(best===100?"👑":best>=70?"❤️":"🔁")+(txt?heardHTML(txt,p):" – nichts gehört")}
+// 20261111:1000 GEÄNDERT Funktion micTest(): Testsatz kommt von der spanischen Stimme, nicht von der deutschen
+async function micTest(){const t=LANG.testPhrase;panel("🎤 Sag nach dem Ton: <b>"+t.es+"</b> ("+t.ip+")",true);
+await de("Sag nach dem Ton:");await tl(t.es);
+await beep();await wait(0.3);const r=await listen(t);await beep(440,0.15);
+if(r.best<0){panel("Spracherkennung nur in Chrome.");return}
+if(r.err){panel("⚠ "+ERR[r.err]);await de(ERR[r.err]);return}
+panel(r.txt?"✅ Mikrofon funktioniert."+heardHTML(r.txt,t):"🔇 Nichts gehört – Mikrofon prüfen.");await de(r.txt?"Das Mikrofon funktioniert.":"Ich habe nichts gehört.")}
+// 20261127:1000 NEU resetBtns(), toggleGuide(only): only=true -> nur anhören, ohne Nachsprechen
+function resetBtns(){const g=document.getElementById("guide"),l=document.getElementById("listen");
+g.textContent="▶ Kapitel geführt üben";g.className="";l.textContent="🎧 Nur anhören";l.className="st"}
+async function toggleGuide(only){
+if(running){running=false;speechSynthesis.cancel();if(stopListen)stopListen();resetBtns();panel("Gestoppt.");return}
+const b=document.getElementById(only?"listen":"guide");
+running=true;b.textContent="■ Stopp";b.className="run";
+const P=()=>Math.max(2,parseInt(document.getElementById("pause").value)||10),
+P2=()=>Math.max(1,parseInt(document.getElementById("pause2").value)||4),T=()=>parseInt(document.getElementById("thr").value)||70;
+const list=cur(),chName=CHAPTERS.find(c=>c.id===chap).name;
+await de("Kapitel "+chName+". "+list.length+" Sätze.");
+if(running&&!only)await de("Wir beginnen. Ich sage dir zuerst den deutschen Satz. Überleg kurz, dann kommt der spanische Satz. Nach dem hohen Ton sprichst du nach. Der tiefe Ton heißt: fertig.");
+for(let i=0;i<list.length&&running;i++){const p=list[i];mark(p.id);
+if(only){panel("Satz "+(i+1)+": 🇩🇪 "+esc(p.de));await de(p.de);if(!running)break;await wait(1);reveal(p.id,true);
+await de("Auf "+LANG.name+":");await playTl(p,true);if(running){panel("➡ Nächster Satz…");await wait(2)}continue}
+panel("Satz "+(i+1)+": 🇩🇪 "+esc(p.de));await de("Satz "+(i+1)+". "+p.de);if(!running)break;
+panel("🇩🇪 "+esc(p.de)+"<br>⏳ Überleg mal… ("+P()+" s)");await wait(P());if(!running)break;
+reveal(p.id,true);
+await de("Auf "+LANG.name+":");await playTl(p,true);if(!running)break;
+await de("Gleich bist du dran.");panel("⏳ Gleich bist du dran… ("+P()+" s)");await wait(P());if(!running)break;
+let ok=false;
+for(let t=1;t<=MAX_TRIES&&running;t++){
+await de(t===1?"Sprich jetzt, nach dem Ton.":"Versuch "+t+". Sprich nach dem Ton.");if(!running)break;
+panel("🎙 SPRICH JETZT: <b>"+esc(p.es)+"</b> ("+esc(p.ip)+") – Versuch "+t+"/"+MAX_TRIES,true);
+await beep();await wait(0.3);const {txt,best,err}=await listen(p);await beep(440,0.15);if(!running)break;
+if(best<0){panel("Spracherkennung nur in Chrome verfügbar.");await de("Die Spracherkennung funktioniert nur in Chrome.");running=false;break}
+if(err){panel("⚠ "+ERR[err]);await de(ERR[err]);running=false;break}
+if(best>=T()){panel("✅ "+best+"% "+(best===100?"👑":"❤️")+heardHTML(txt,p));
+await de(best===100?"Perfekt! Hundert Prozent.":"Gut gemacht! "+best+" Prozent.");ok=true;break}
+if(!txt){panel("🔇 Nichts gehört.");await de("Ich habe nichts gehört.")}
+else{panel("🔁 "+best+"%"+heardHTML(txt,p));await de("Noch nicht ganz. "+best+" Prozent.")}
+if(!running)break;
+if(t<MAX_TRIES){await de("Hör noch einmal zu.");await playTl(p,false);if(!running)break;
+panel("⏳ Kurze Pause… ("+P2()+" s)");await wait(P2())}
+else await de("Wir gehen weiter. Diesen Satz üben wir später nochmal.")}
+if(ok&&running){status[p.id]=status[p.id]==="LEARNED"?"LEARNED":"LEARNING";save()}
+if(running){panel("➡ Nächster Satz…");await wait(2)}}
+if(running)await de("Super, die Übung ist beendet.");
+const wasRun=running;running=false;resetBtns();mark(null);if(wasRun)panel("Fertig! 🎉")}
+async function playTl(p,wordByWord){panel(LANG.flag+" <b>"+esc(p.es)+"</b><br>"+esc(p.ip)+(p.ar?'<div class="arg">🇦🇷 '+esc(p.ar)+'</div>':""));await tl(p.es);
+if(wordByWord&&p.w.length>1){await wait(0.6);if(running)await de("Wort für Wort:"); // 20261111:1000 bei Ein-Wort-Sätzen keine Wort-für-Wort-Runde
+for(const x of p.w){if(!running)return;panel(LANG.flag+" <b>"+esc(x[0])+"</b> "+esc(x[1])+" = "+esc(x[2]));await tl(x[0]);await de(x[2]);await wait(0.5)}
+if(running){await de("Noch einmal der ganze Satz:");panel(LANG.flag+" <b>"+esc(p.es)+"</b><br>"+esc(p.ip)+(p.ar?'<div class="arg">🇦🇷 '+esc(p.ar)+'</div>':""));await tl(p.es)}}
+else if(wordByWord&&running){await wait(0.4);await de(p.w[0][2])}}
+function mark(id){document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.dataset.id==id));const a=document.querySelector(".card.active");if(a)a.scrollIntoView({behavior:"smooth",block:"center"})}
+function save(){try{localStorage.setItem(LANG.key+"Status",JSON.stringify(status))}catch(e){}render()}
+function cycle(id){status[id]=CY[status[id]||"NONE"];save()}
+function renderTabs(){document.getElementById("tabs").innerHTML=CHAPTERS.map(c=>{const ps=phrases.filter(p=>p.ch===c.id),ok=ps.filter(p=>status[p.id]==="LEARNED").length;
+return `<button class="${c.id===chap?"on":""}" onclick="setChapter('${c.id}')">${c.name}<small>${ok}/${ps.length} gelernt</small></button>`}).join("");
+document.getElementById("chinfo").textContent=CHAPTERS.find(c=>c.id===chap).info}
+function setChapter(id){if(running)return;chap=id;try{localStorage.setItem(LANG.key+"Chap",id)}catch(e){}render();window.scrollTo({top:0})}
+function reveal(id,force){const open=force??!shown.has(id);open?shown.add(id):shown.delete(id);
+const c=document.querySelector('.card[data-id="'+id+'"]');if(!c)return;c.querySelector(".more").hidden=!open;c.querySelector(".hint").textContent=open?"zudecken":"antippen zum Aufdecken"}
+function render(){renderTabs();document.getElementById("list").innerHTML=cur().map((p,i)=>{const s=status[p.id]||"NONE",open=shown.has(p.id);return `
+<div class="card ${s}" data-id="${p.id}"><div class="q" onclick="reveal(${p.id})"><span>${i+1}. ${esc(p.de)}</span><span class="hint">${open?"zudecken":"antippen zum Aufdecken"}</span></div>
+<div class="more"${open?"":" hidden"}>
+<div class="tl" onclick="speakId(${p.id})">${esc(p.es)}</div><div class="ip">${esc(p.ip)}</div><div class="lit">wörtlich: ${esc(p.w.map(x=>x[2]).join(" · "))}</div>${p.ar?`<div class="arg">🇦🇷 typisch argentinisch: ${esc(p.ar)}</div>`:""}
+<div class="words">${p.w.map((x,k)=>`<div class="w" onclick="speakId(${p.id},${k})"><div class="c">${esc(x[0])}</div><div class="p">${esc(x[1])}</div><div class="g">${esc(x[2])}</div></div>`).join("")}</div>
+<button onclick="speakId(${p.id})">🔊 Anhören</button><button class="rec" onclick="record(${p.id})">🎙 Nachsprechen</button>
+<button class="st" onclick="cycle(${p.id})">${ST[s]}</button><div class="res" id="r${p.id}"></div></div></div>`}).join("")}
+render();
+</script></body></html>
