@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- portugiesisch-video/index.html (GitHub Pages) | 20261129 NEU: YouTube-Video mit Satzliste PT-PT + Deutsch,
+     Satz zurück / wiederholen / vor, Pause nach jedem Satz, Tempo, Deutsch verdecken.
+     Neues Video: Objekt in VIDEOS ergänzen (id = YouTube-ID, cues = [Startsekunde, Portugiesisch, Deutsch, unsicher]). -->
+<html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- YouTube-Einbettung braucht einen Referrer, sonst „Fehler 153“ (Cloudflare-_headers setzt no-referrer) -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Portugiesisch mit Video</title>
+<style>
+:root{
+  --bg:#0f172a; --panel:#1e293b; --line:#334155; --fg:#e2e8f0; --dim:#94a3b8; --faint:#64748b;
+  --pt:#fde68a; --de:#7dd3fc; --act:#38bdf8; --btn:#0369a1; --ok:#16a34a; --warn:#fbbf24;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:system-ui,Arial,sans-serif;margin:0;padding-block:14px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--dim)}
+.top{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.top h1{margin:0;font-size:24px;color:#f8fafc}
+.top .back{font-size:14px;text-decoration:none}
+.top select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:15px;max-width:100%}
+.layout{max-width:1200px;margin:12px auto 0;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px) and (orientation:landscape){
+  .layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .stage{position:sticky;top:10px;align-self:start}
+  #list{max-height:calc(100vh - 90px);overflow-y:auto}
+}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#setup{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;background:var(--panel)}
+#setup p{margin:0;font-size:15px;line-height:1.45}
+#setup input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:15px}
+.now{background:var(--panel);border-radius:12px;padding:14px 16px;min-height:120px}
+.now .pt{font-size:24px;line-height:1.35;color:var(--pt)}
+.now .de{font-size:18px;line-height:1.4;color:var(--de);margin-top:8px}
+.now .meta{font-size:12px;color:var(--faint);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.hidden-de{background:var(--line);color:transparent!important;border-radius:6px;cursor:pointer;user-select:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+button{background:var(--btn);color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:16px;min-height:44px}
+button.sec{background:var(--panel);border:1px solid var(--line);color:var(--fg)}
+button.on{background:var(--ok)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim)}
+.note{font-size:13px;color:var(--faint);line-height:1.45;margin:0}
+#list{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cue{background:var(--panel);border-radius:10px;padding:10px 12px;cursor:pointer;border-left:5px solid transparent}
+.cue.active{border-left-color:var(--act);background:#172554}
+.cue .t{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.cue .pt{font-size:18px;color:var(--pt);line-height:1.35}
+.cue .de{font-size:15px;color:var(--de);line-height:1.35;margin-top:3px}
+.unsure{color:var(--warn);font-size:12px;margin-left:6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+
+<div class="top">
+  <a class="back" href="../">← Alle Sprachen</a>
+  <h1>🇵🇹 Portugiesisch mit Video</h1>
+  <select id="pick" aria-label="Video wählen"></select>
+</div>
+
+<div class="layout">
+  <div class="stage">
+    <div class="vid">
+      <div id="ytbox"></div>
+      <div id="setup" hidden>
+        <p><b>Noch ein Schritt:</b> Kopier in der YouTube-App beim Video „Teilen → Link kopieren“ und füge den Link hier ein. Er wird auf diesem Gerät gespeichert.</p>
+        <input id="link" type="url" placeholder="https://youtu.be/…" autocomplete="off">
+        <div><button id="linkok">Video laden</button></div>
+      </div>
+    </div>
+    <div class="now" id="now"><div class="meta">–</div><div class="pt">Drück ▶ oder tippe einen Satz in der Liste an.</div><div class="de"></div></div>
+    <div class="ctrl">
+      <button id="bPrev" title="Vorheriger Satz (←)">⏮ Satz</button>
+      <button id="bRep" title="Satz wiederholen (R)">↻ Nochmal</button>
+      <button id="bPlay" title="Abspielen / Pause (Leertaste)">▶ Play</button>
+      <button id="bNext" title="Nächster Satz (→)">Satz ⏭</button>
+    </div>
+    <div class="opts">
+      <button class="sec" id="bStop" title="Nach jedem Satz anhalten">⏸ Nach jedem Satz anhalten</button>
+      <button class="sec" id="bDe">Deutsch: sichtbar</button>
+      <button class="sec" id="bRate">Tempo 1×</button>
+    </div>
+    <p class="note" id="vnote"></p>
+  </div>
+  <div id="list" aria-label="Alle Sätze"></div>
+</div>
+
+<script>
+// ---------- Inhalte ----------
+// cues: [Startsekunde, Portugiesisch, Deutsch, unsicher(1)]
+const VIDEOS = [{
+  key:'famous',
+  id:'_zyxM48Qd7w', // YouTube-ID; leer = Link wird einmal abgefragt und im Browser gespeichert
+  title:'Famous Portuguese people (Easy Portuguese 1)',
+  note:'Straßeninterviews in Lissabon, 2019. Die eingebrannten Untertitel im Video sind von Easy Portuguese selbst. Wo sie von der Liste hier abweichen, gilt das Video. Mit ? markierte Sätze habe ich aus einem fehlerhaften automatischen Transkript rekonstruiert.',
+  cues:[
+  [0,'Olá, pessoal, e sejam bem-vindos ao primeiro episódio de Easy Portuguese, em português! Finalmente!','Hallo zusammen, und willkommen zur ersten Folge von Easy Portuguese auf Portugiesisch! Endlich!'],
+  [24,'Chamo-me Liz, sou inglesa e fiz a minha licenciatura em português há dez anos.','Ich heiße Liz, ich bin Engländerin und habe vor zehn Jahren meinen Abschluss in Portugiesisch gemacht.',1],
+  [32,'Agora sou professora de português aqui em Lisboa.','Jetzt bin ich Portugiesischlehrerin hier in Lissabon.'],
+  [36,'Então, vocês querem aprender português comigo? Vamos lá!','Also, ihr wollt Portugiesisch mit mir lernen? Los geht’s!'],
+  [47,'Quem são os portugueses famosos que o resto do mundo deve conhecer?','Welche berühmten Portugiesen sollte der Rest der Welt kennen?'],
+  [50,'Temos o exemplo da Daniela Ruah, que é lusodescendente e nasceu nos Estados Unidos.','Da haben wir zum Beispiel Daniela Ruah, sie hat portugiesische Wurzeln und ist in den USA geboren.',1],
+  [56,'Ela participa na série «Investigação Criminal», que dá na Fox.','Sie spielt in der Serie „Navy CIS: L.A.“ mit, die auf Fox läuft.',1],
+  [61,'Assim de repente… a Mariza.','So spontan… Mariza.'],
+  [64,'O que é o fado?','Was ist Fado?'],
+  [66,'O fado é um estilo de música portuguesa que nós, portugueses, começámos a cantar…','Fado ist ein portugiesischer Musikstil, den wir Portugiesen zu singen begonnen haben…'],
+  [72,'Começou com a Amália Rodrigues.','Angefangen hat es mit Amália Rodrigues.'],
+  [77,'Foi a nossa embaixadora e a seguir vieram muito mais.','Sie war unsere Botschafterin, und danach kamen viele weitere.'],
+  [80,'Uma delas é a Mariza, que canta um fado ligeiramente diferente do que a Amália cantava.','Eine davon ist Mariza, die einen etwas anderen Fado singt als Amália.',1],
+  [86,'O fado da Amália era um bocado mais sofrido.','Amálias Fado war ein bisschen leidvoller.',1],
+  [91,'O da Mariza é um fado mais aberto, mais um fado cantado, vamos lá, não é? E pronto.','Der von Mariza ist offener, eher ein gesungener Fado, sagen wir mal so, oder? Ja, so ist das.',1],
+  [104,'O António Variações é um cantor que teve o seu auge quando eu era muito pequenina, talvez com seis, sete, oito anos.','António Variações ist ein Sänger, der seine große Zeit hatte, als ich noch ganz klein war, vielleicht sechs, sieben, acht Jahre alt.',1],
+  [113,'A sua carreira foi bastante curta, mas influenciou imensa música em Portugal e acompanhou o nosso crescimento,','Seine Karriere war ziemlich kurz, aber sie hat sehr viel Musik in Portugal beeinflusst und uns beim Großwerden begleitet,'],
+  [121,'porque os discos dele perduraram no tempo e é uma referência.','weil seine Platten die Zeit überdauert haben, und er ist eine feste Größe.',1],
+  [126,'Neste momento está nos cinemas o filme sobre a biografia dele, que eu aconselho toda a gente a ver.','Gerade läuft im Kino der Film über sein Leben, den ich allen empfehle.'],
+  [130,'E que tipo de música é que ele fazia?','Und was für Musik hat er gemacht?',1],
+  [133,'Como é que eu vou explicar…','Wie soll ich das erklären…'],
+  [137,'A música dele é, como o filme refere meio a brincar, um folclore rock pop,','Seine Musik ist, wie der Film halb im Scherz sagt, ein Folklore-Rock-Pop,',1],
+  [146,'muito vanguardista para a época em que aconteceu. Muito única.','sehr avantgardistisch für die Zeit, in der sie entstand. Sehr einzigartig.',1],
+  [151,'Então, completamente único? – Sim, é super original. Pronto.','Also völlig einzigartig? – Ja, total originell. Genau.'],
+  [154,'O Fernando Pessoa, que é um celebérrimo poeta, que escreveu não só com o seu próprio nome,','Fernando Pessoa, ein hochberühmter Dichter, der nicht nur unter seinem eigenen Namen geschrieben hat,',1],
+  [162,'mas também com outros nomes, assumiu outras identidades, e é um marco da literatura portuguesa.','sondern auch unter anderen Namen, er hat andere Identitäten angenommen, und er ist ein Meilenstein der portugiesischen Literatur.'],
+  [167,'E gostas dos poemas dele? – Gosto.','Und magst du seine Gedichte? – Ja.',1],
+  [170,'Bom, dentro da minha área, que é a música…','Also, in meinem Bereich, der Musik…',1],
+  [177,'Existem muitos outros, uns são famosos aqui também, mas o que eu acho que devia ser muito mais conhecido…','Es gibt viele andere, manche sind hier auch berühmt, aber der, der meiner Meinung nach viel bekannter sein sollte…',1],
+  [189,'…é o Mário Laginha.','…ist Mário Laginha.'],
+  [194,'Queria que fosse ainda mais conhecido no mundo.','Ich wünschte, er wäre in der Welt noch bekannter.',1],
+  [199,'É um pianista com obras da sua autoria, essencialmente a passar pelo jazz.','Er ist Pianist mit eigenen Werken, vor allem im Jazz.'],
+  [205,'Foi bastante reconhecido quando tocou com a Maria João,','Bekannt wurde er vor allem, als er mit Maria João spielte,',1],
+  [212,'e neste momento é dos músicos mais especiais e mais interessantes para ser ouvido e para conhecer.','und heute ist er einer der besondersten und interessantesten Musiker, den man hören und kennenlernen sollte.'],
+  [220,'O escritor José Saramago, sem qualquer dúvida.','Der Schriftsteller José Saramago, ohne jeden Zweifel.'],
+  [227,'E que tipo de livros é que ele escreve?','Und was für Bücher schreibt er?',1],
+  [232,'Escreve sobre tudo, sobre a evolução, digamos, do ser humano, do nosso pensamento.','Er schreibt über alles, über die Entwicklung, sagen wir mal, des Menschen, unseres Denkens.',1],
+  [240,'Gosto muito do facto de ele ter sempre um lado esquerdista, comunista.','Mir gefällt sehr, dass er immer eine linke, kommunistische Seite hat.'],
+  [247,'E já sabes o nome de algum livro dele?','Und kennst du den Titel von einem seiner Bücher?',1],
+  [251,'Por exemplo, para as pessoas que querem uma obra: «O Evangelho segundo Jesus Cristo».','Zum Beispiel, für Leute, die ein Werk suchen: „Das Evangelium nach Jesus Christus“.',1],
+  [262,'Tema interessante. – Sim, sim.','Interessantes Thema. – Ja, ja.'],
+  [265,'Por exemplo, do futebol, o Cristiano Ronaldo, que é conhecido mundialmente, não é?','Zum Beispiel aus dem Fußball Cristiano Ronaldo, der ist weltweit bekannt, oder?'],
+  [270,'Pelos prémios que tem ganho ao longo da carreira.','Wegen der Preise, die er in seiner Karriere gewonnen hat.',1],
+  [278,'Com a idade que tem, no desporto de alta competição, trinta e quatro anos,','In seinem Alter, im Hochleistungssport, mit vierunddreißig Jahren,',1],
+  [286,'ainda consegue jogar a um nível destes.','schafft er es immer noch, auf so einem Niveau zu spielen.',1],
+  [294,'No último jogo que fez por Portugal marcou quatro golos, por exemplo.','Im letzten Spiel für Portugal hat er zum Beispiel vier Tore geschossen.',1],
+  [299,'É uma história que poucos, poucos, poucos podem dizer que fizeram.','Das ist eine Geschichte, von der nur ganz, ganz wenige sagen können, dass sie sie geschrieben haben.'],
+  [305,'O próprio Presidente da República, o Marcelo Rebelo de Sousa.','Der Präsident der Republik selbst, Marcelo Rebelo de Sousa.',1],
+  [310,'Gostas dele? – Acho que é um bom Presidente, sim.','Magst du ihn? – Ich finde, er ist ein guter Präsident, ja.',1],
+  [314,'E para educar as pessoas… acho que pratica as boas maneiras. Sim.','Und um die Leute zu erziehen… ich finde, er lebt gute Umgangsformen vor. Ja.',1],
+  [330,'Bom, então, este foi o primeiro episódio de Easy Portuguese aqui em português,','Gut, das war also die erste Folge von Easy Portuguese hier auf Portugiesisch,',1],
+  [340,'e espero que tenham gostado.','und ich hoffe, sie hat euch gefallen.'],
+  [343,'Para aprenderem mais português comigo, por favor, inscrevam-se no nosso canal e voltem em breve.','Um mehr Portugiesisch mit mir zu lernen, abonniert bitte unseren Kanal und kommt bald wieder.',1],
+  [351,'Obrigada por assistirem!','Danke fürs Zuschauen!'],
+  ]
+}];
+
+// ---------- Speicher (darf fehlen) ----------
+const store={get(k){try{return localStorage.getItem('ptvid:'+k)}catch(e){return null}},
+             set(k,v){try{localStorage.setItem('ptvid:'+k,v)}catch(e){}}};
+
+// ---------- Zustand ----------
+let V=VIDEOS[0], player=null, ready=false, cur=-1, pausedFor=-1;
+let stopMode=store.get('stop')==='1', deMode=store.get('de')||'show', rate=parseFloat(store.get('rate')||'1');
+const RATES=[0.5,0.75,1];
+const $=id=>document.getElementById(id);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const cueEnd=i=>i+1<V.cues.length?V.cues[i+1][0]:Infinity;
+
+function parseId(s){
+  s=(s||'').trim();
+  if(/^[\w-]{11}$/.test(s))return s;
+  const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  return m?m[1]:'';
+}
+function videoId(){return V.id||store.get('id:'+V.key)||''}
+
+// ---------- Liste ----------
+function renderList(){
+  const L=$('list');L.innerHTML='';
+  V.cues.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='cue';d.id='c'+i;
+    d.innerHTML=`<div class="t">${fmt(c[0])}${c[3]?'<span class="unsure" title="rekonstruiert, im Video gegenlesen">?</span>':''}</div>
+      <div class="pt"></div><div class="de"></div>`;
+    d.querySelector('.pt').textContent=c[1];
+    const de=d.querySelector('.de');de.textContent=c[2];
+    if(deMode==='hide')de.classList.add('hidden-de');
+    d.onclick=e=>{
+      if(e.target.classList.contains('hidden-de')){e.target.classList.remove('hidden-de');return}
+      go(i);
+    };
+    L.appendChild(d);
+  });
+  $('vnote').textContent=V.note||'';
+}
+let userScrollUntil=0;
+$('list').addEventListener('touchmove',()=>userScrollUntil=Date.now()+4000,{passive:true});
+$('list').addEventListener('wheel',()=>userScrollUntil=Date.now()+4000,{passive:true});
+
+function show(i){
+  if(i===cur)return;
+  const old=$('c'+cur);if(old)old.classList.remove('active');
+  cur=i;
+  const now=$('now');
+  if(i<0){return}
+  const c=V.cues[i];
+  now.innerHTML=`<div class="meta">${fmt(c[0])} · Satz ${i+1} von ${V.cues.length}${c[3]?' · <span class="unsure">? rekonstruiert, im Video gegenlesen</span>':''}</div><div class="pt"></div><div class="de"></div>`;
+  now.querySelector('.pt').textContent=c[1];
+  const de=now.querySelector('.de');de.textContent=c[2];
+  if(deMode==='hide'){de.classList.add('hidden-de');de.onclick=()=>de.classList.remove('hidden-de')}
+  const el=$('c'+i);
+  if(el){el.classList.add('active');
+    if(Date.now()>userScrollUntil)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+}
+
+// ---------- Steuerung ----------
+function go(i){
+  if(!ready)return;
+  i=Math.max(0,Math.min(V.cues.length-1,i));
+  pausedFor=-1;
+  player.seekTo(V.cues[i][0]+0.05,true);
+  show(i);
+  player.playVideo();
+}
+function idxAt(t){let k=-1;for(let j=0;j<V.cues.length;j++){if(V.cues[j][0]<=t+0.05)k=j;else break}return k}
+$('bPrev').onclick=()=>go(cur<=0?0:cur-1);
+$('bNext').onclick=()=>go(cur+1);
+$('bRep').onclick=()=>go(cur<0?0:cur);
+$('bPlay').onclick=()=>{
+  if(!ready)return;
+  if(player.getPlayerState()===1)player.pauseVideo();
+  else player.playVideo();
+};
+function paintOpts(){
+  $('bStop').classList.toggle('on',stopMode);
+  $('bDe').textContent=deMode==='hide'?'Deutsch: verdeckt':'Deutsch: sichtbar';
+  $('bRate').textContent='Tempo '+String(rate).replace('.',',')+'×';
+}
+$('bStop').onclick=()=>{stopMode=!stopMode;store.set('stop',stopMode?'1':'0');pausedFor=-1;paintOpts()};
+$('bDe').onclick=()=>{deMode=deMode==='hide'?'show':'hide';store.set('de',deMode);const c=cur;cur=-1;renderList();show(c);paintOpts()};
+$('bRate').onclick=()=>{rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];store.set('rate',rate);if(ready)player.setPlaybackRate(rate);paintOpts()};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.key===' '){e.preventDefault();$('bPlay').click()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();$('bPrev').click()}
+  else if(e.key==='ArrowRight'){e.preventDefault();$('bNext').click()}
+  else if(e.key==='r'||e.key==='R')$('bRep').click();
+});
+
+// ---------- Takt: aktuellen Satz finden, ggf. am Satzende anhalten ----------
+setInterval(()=>{
+  if(!ready||!player.getCurrentTime)return;
+  const t=player.getCurrentTime(), st=player.getPlayerState();
+  const i=idxAt(t);
+  show(i);
+  if(stopMode&&st===1&&i>=0&&i!==pausedFor&&t>=cueEnd(i)-0.25){
+    player.pauseVideo();pausedFor=i;
+  }
+  if(st===1&&Math.floor(t)%5===0)store.set('pos:'+V.key,t.toFixed(1));
+},150);
+
+// ---------- YouTube ----------
+function buildPlayer(){
+  const id=videoId();
+  $('setup').hidden=!!id;
+  if(!id)return;
+  if(player){player.loadVideoById({videoId:id,startSeconds:0});return}
+  const box=$('ytbox');
+  const origin=location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'';
+  box.innerHTML=`<iframe id="yt" src="https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&cc_load_policy=0${origin}"
+    title="${V.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const make=()=>{player=new YT.Player('yt',{events:{
+    onReady:()=>{ready=true;player.setPlaybackRate(rate);
+      const p=parseFloat(store.get('pos:'+V.key)||'0');if(p>3)player.seekTo(p,true);},
+    onStateChange:e=>{$('bPlay').textContent=e.data===1?'⏸ Pause':'▶ Play';
+      if(e.data===1&&cur>=0&&pausedFor===cur&&player.getCurrentTime()<cueEnd(cur)-0.3)pausedFor=-1;}
+  }})};
+  if(window.YT&&YT.Player)make();else{window.onYouTubeIframeAPIReady=make;
+    const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}
+}
+$('linkok').onclick=()=>{
+  const id=parseId($('link').value);
+  if(!id){$('link').value='';$('link').placeholder='Das war kein YouTube-Link. Bitte nochmal einfügen.';return}
+  store.set('id:'+V.key,id);buildPlayer();
+};
+
+// ---------- Videoauswahl ----------
+VIDEOS.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.title;$('pick').appendChild(o)});
+$('pick').onchange=e=>{V=VIDEOS[+e.target.value];cur=-1;pausedFor=-1;renderList();
+  if(player){const id=videoId();if(id){$('setup').hidden=true;player.loadVideoById(id)}else{$('setup').hidden=false;player.pauseVideo()}}else buildPlayer();};
+
+renderList();paintOpts();buildPlayer();
+</script>
+</body></html>
