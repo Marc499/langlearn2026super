@@ -55,12 +55,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .cue .de{font-size:15px;color:var(--de);line-height:1.35;margin-top:3px}
 .unsure{color:var(--warn);font-size:12px;margin-left:6px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.top{position:relative;padding-right:70px}.sprecherin{position:absolute;top:0;right:0;width:58px;height:58px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.45)}/* 20261130 Bild oben rechts */
+.top{position:relative;padding-right:88px}.sprecherin{position:absolute;top:0;right:0;width:76px;height:76px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.45)}/* 20261130 Bild oben rechts */
+@keyframes sprPuls{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 14px rgba(74,222,128,0)}}.sprecherin{cursor:pointer}.sprecherin.spricht{animation:sprPuls 1s ease-out infinite}/* 20261130 Begrüßung beim Antippen */
 </style></head><body>
 
 <div class="top">
   <a class="back" href="../">← Alle Sprachen</a>
-  <img class="sprecherin" src="../img/sprecherin-portugiesisch-video.jpg" alt="Lächelnde Frau aus Portugal">
+  <img class="sprecherin" data-lang="pt-PT" data-say="Que bom que queres aprender a minha língua!" src="../img/sprecherin-portugiesisch-video.jpg" alt="Lächelnde Frau aus Portugal">
   <h1>🇵🇹 Portugiesisch mit Video</h1>
   <select id="pick" aria-label="Video wählen"></select>
 </div>
@@ -295,4 +296,4 @@ $('pick').onchange=e=>{V=VIDEOS[+e.target.value];cur=-1;pausedFor=-1;renderList(
 
 renderList();paintOpts();buildPlayer();
 </script>
-</body></html>
+<script src="../js/sprecherin.js"></script></body></html>
