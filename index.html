@@ -778,7 +778,8 @@
 
     #audio-learn-wait,
     #audio-learn-repeat,
-    #audio-learn-gap {
+    #audio-learn-gap,
+    #audio-learn-speak {
       flex: 0 0 auto;
       padding: 0.5rem 0.4rem;
       border: 2px solid var(--border);
@@ -1560,8 +1561,13 @@
         <option value="5">5 s Lücke</option>
         <option value="10">10 s Lücke</option>
       </select>
+      <select id="audio-learn-speak" title="Nach jedem Wort selbst nachsprechen und bewerten lassen">
+        <option value="0">ohne Nachsprechen</option>
+        <option value="1">🎙 mit Nachsprechen</option>
+      </select>
     </div>
     <div id="audio-learn-status"></div>
+    <div id="audio-learn-pron" class="pron-res" hidden><div class="pron-bar"><div></div></div><div class="pron-out"></div></div>
     <div id="browse-list"></div>
   </section>
 
@@ -1649,6 +1655,7 @@
         <li>Laden Sie in den Android-Einstellungen unter "Sprachen" das Thai-Sprachpaket herunter</li>
         <li>Der große Lautsprecher-Button spielt Thai-Audio ab</li>
         <li>Der rote 🎙-Button prüft deine Aussprache: nach dem Ton Thai sprechen, danach Trefferquote, falsche Zeichen sind rot markiert (nur in Chrome)</li>
+        <li>Wortliste → Audio-Lernen → „🎙 mit Nachsprechen“: nach jedem Wort bist du dran, bis zu zwei Versuche, die Prozentzahl wird angesagt</li>
         <li>Der kleine Button liest die Phonetik auf Englisch vor</li>
       </ul>
     </div>
