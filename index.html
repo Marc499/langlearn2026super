@@ -1290,6 +1290,16 @@
     .login-view.active { display: block; }
 
     /* ==================== USER BAR ==================== */
+    .header .sprecherin {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.85);
+    }
+    .header h1, .header .subtitle, #audio-info { padding: 0 58px; }
     .lang-links {
       margin-top: 0.4rem;
       font-size: 0.85rem;
@@ -1429,6 +1439,7 @@
 
   <!-- HEADER -->
   <header class="header">
+    <img class="sprecherin" src="img/sprecherin-thai.svg" alt="Lächelnde Frau aus Thailand">
     <h1>Thai Lernen</h1>
     <div class="subtitle">Deutsch / Englisch &rarr; Thai mit Phonetik &amp; Audio</div>
     <div id="audio-info">Audio: Web Speech API (Thai TH)</div>
