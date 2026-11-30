@@ -926,6 +926,11 @@
   const audioLearnRepeat = document.getElementById('audio-learn-repeat');
   const audioLearnGap = document.getElementById('audio-learn-gap');
   const audioLearnStatus = document.getElementById('audio-learn-status');
+  const audioLearnSpeak = document.getElementById('audio-learn-speak');
+  const audioLearnPron = document.getElementById('audio-learn-pron');
+  const AUDIO_SPEAK_KEY = 'thaiapp_audio_speak';
+  const SPEAK_THRESHOLD = 70; // ab hier gilt das Nachsprechen als geschafft
+  const SPEAK_TRIES = 2;      // Versuche je Wort, dazwischen kommt Thai noch einmal
   const AUDIO_WAIT_KEY = 'thaiapp_audio_wait';
   const AUDIO_REPEAT_KEY = 'thaiapp_audio_repeat';
   const AUDIO_GAP_KEY = 'thaiapp_audio_gap';
@@ -946,6 +951,11 @@
   audioLearnGap.value = localStorage.getItem(AUDIO_GAP_KEY) || '1';
   audioLearnGap.addEventListener('change', () => {
     localStorage.setItem(AUDIO_GAP_KEY, audioLearnGap.value);
+  });
+
+  audioLearnSpeak.value = localStorage.getItem(AUDIO_SPEAK_KEY) || '0';
+  audioLearnSpeak.addEventListener('change', () => {
+    localStorage.setItem(AUDIO_SPEAK_KEY, audioLearnSpeak.value);
   });
 
   // Vorlesen mit Promise; Sicherheits-Timeout, falls onend nie feuert
@@ -988,6 +998,7 @@
     audioLearnToken++;
     audioLearnActive = false;
     if (speechSupported) window.speechSynthesis.cancel();
+    if (window.PRONOUNCE) PRONOUNCE.stop(); // laufendes Zuhören beenden
     audioLearnBtn.textContent = '🎧 Audio-Lernen starten';
     audioLearnBtn.classList.remove('playing');
     audioLearnStatus.textContent = finishedText || '';
@@ -1009,6 +1020,8 @@
     audioLearnBtn.textContent = '⏹ Stopp';
     audioLearnBtn.classList.add('playing');
     window.speechSynthesis.cancel();
+    audioLearnPron.hidden = true;
+    let spoken = 0, passed = 0;
 
     for (let i = 0; i < pool.length; i++) {
       const p = pool[i];
@@ -1031,14 +1044,69 @@
         if (token !== audioLearnToken) return;
         await speakAsync(p.wordByWord, 'de-DE');                  // Wort-für-Wort
         if (token !== audioLearnToken) return;
+        // Nachsprechen: nur in der letzten Wiederholung, damit es nicht doppelt kommt
+        if (audioLearnSpeak.value === '1' && r === repeats) {
+          const res = await audioLearnSpeakTurn(p, token);
+          if (token !== audioLearnToken) return;
+          if (res === 'fatal') { audioLearnSpeak.value = '0'; }
+          else if (res !== null) { spoken++; if (res >= SPEAK_THRESHOLD) passed++; }
+        }
         // Lücke zur Wiederholung bzw. zum nächsten Wort
         await audioSleep(r < repeats ? 600 : (parseInt(audioLearnGap.value, 10) || 1) * 1000);
       }
     }
 
     if (token === audioLearnToken) {
-      stopAudioLearn('✅ Alle ' + pool.length + ' Wörter vorgelesen.');
+      const sum = spoken ? ' Nachgesprochen: ' + passed + ' von ' + spoken + ' geschafft.' : '';
+      if (spoken) await speakAsync(passed + ' von ' + spoken + ' Wörtern geschafft.', 'de-DE');
+      stopAudioLearn('✅ Alle ' + pool.length + ' Wörter vorgelesen.' + sum);
     }
+  }
+
+  // Ein Wort nachsprechen lassen (js/pronounce.js). Rückgabe: beste Trefferquote,
+  // null = nichts gehört, 'fatal' = Mikrofon/Erkennung geht nicht (Nachsprechen aus)
+  async function audioLearnSpeakTurn(p, token) {
+    const th = p.th.replace(/\s+/g, '');
+    const out = audioLearnPron.querySelector('.pron-out');
+    const bar = audioLearnPron.querySelector('.pron-bar div');
+    let best = null;
+    for (let t = 1; t <= SPEAK_TRIES; t++) {
+      await speakAsync(t === 1 ? 'Jetzt du.' : 'Noch einmal.', 'de-DE');
+      if (token !== audioLearnToken) return best;
+      audioLearnPron.hidden = false;
+      out.innerHTML = '🎙 Sprich nach dem Ton: <b class="thai-text">' + escapeHtml(p.th) + '</b>' +
+        (t > 1 ? ' · Versuch ' + t + '/' + SPEAK_TRIES : '');
+      const r = await PRONOUNCE.check(th, bar);
+      bar.style.width = '0%';
+      if (token !== audioLearnToken) return best;
+      if (r.err) {
+        out.textContent = '⚠ ' + PRONOUNCE.errText(r.err);
+        if (PRONOUNCE.fatal(r.err)) {
+          await speakAsync('Das Mikrofon geht nicht. Ich lese ohne Nachsprechen weiter.', 'de-DE');
+          return 'fatal';
+        }
+        return best;
+      }
+      if (!r.txt) {
+        out.textContent = '🔇 Nichts gehört.';
+        await speakAsync('Ich habe nichts gehört.', 'de-DE');
+      } else {
+        best = Math.max(best || 0, r.score);
+        out.innerHTML = '<div class="pron-score">Treffer: <b>' + r.score + '%</b> ' +
+          (r.score === 100 ? '👑' : r.score >= SPEAK_THRESHOLD ? '❤️' : '🔁') + '</div>' + r.html;
+        if (r.score >= SPEAK_THRESHOLD) {
+          await speakAsync(r.score === 100 ? 'Perfekt!' : 'Gut, ' + r.score + ' Prozent.', 'de-DE');
+          return best;
+        }
+        await speakAsync('Noch nicht ganz, ' + r.score + ' Prozent.', 'de-DE');
+      }
+      if (token !== audioLearnToken) return best;
+      if (t < SPEAK_TRIES) {                       // vor dem zweiten Versuch Thai nochmal hören
+        await speakAsync(th, 'th-TH', 0.7);
+        if (token !== audioLearnToken) return best;
+      }
+    }
+    return best;
   }
 
   audioLearnBtn.addEventListener('click', () => {

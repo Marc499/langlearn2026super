@@ -153,5 +153,23 @@
       compareHtml(txt, thai);
   };
 
-  window.PRONOUNCE = { score }; // für Tests
+  // Für das Audio-Lernen (js/app.js): ein Durchgang Zuhören ohne eigenes Ergebnisfeld
+  // check(thai, barEl) -> { txt, err, score, html }; err 'nosr' = keine Spracherkennung
+  async function check(thai, bar) {
+    if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) return { txt: '', err: 'nosr', score: 0, html: '' };
+    busy = true;
+    await beep(); await new Promise(r => setTimeout(r, 300));
+    const { txt, err } = await listen(bar || document.createElement('div'));
+    await beep(440, 0.15);
+    busy = false;
+    const s = txt && !err ? score(txt, thai) : 0;
+    return { txt, err, score: s, html: txt && !err ? compareHtml(txt, thai) : '' };
+  }
+
+  window.PRONOUNCE = {
+    score, check,
+    stop: () => { if (stopFn) stopFn(); },
+    errText: e => e === 'nosr' ? 'Spracherkennung gibt es nur in Chrome.' : (ERR[e] || e),
+    fatal: e => e === 'nosr' || !!ERR[e]
+  };
 })();
