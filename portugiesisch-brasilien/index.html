@@ -40,10 +40,11 @@ button.rec{background:#b91c1c}button.st{background:#475569}
 .card .more{margin-top:8px;border-top:1px solid #334155;padding-top:8px}
 details{font-size:13px;color:#94a3b8;margin:8px 0}details b{color:#e2e8f0}/* 20261111:1000 NEU Lesehilfe Aussprache */
 label{display:inline-block;margin:2px 14px 2px 0}
-.wrap{position:relative}.sprecherin{position:absolute;top:0;right:0;width:72px;height:72px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.45)}.wrap>h1{padding-right:84px}/* 20261130 Bild oben rechts */
+.wrap{position:relative}.sprecherin{position:absolute;top:0;right:0;width:92px;height:92px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.45)}.wrap>h1,.wrap>#voice{padding-right:104px}/* 20261130 Bild oben rechts */
+@keyframes sprPuls{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 14px rgba(74,222,128,0)}}.sprecherin{cursor:pointer}.sprecherin.spricht{animation:sprPuls 1s ease-out infinite}/* 20261130 Begrüßung beim Antippen */
 </style></head><body><div class="wrap">
 <a href="../" style="color:#94a3b8;font-size:14px;text-decoration:none">← Alle Sprachen</a>
-<img class="sprecherin" src="../img/sprecherin-portugiesisch-brasilien.jpg" alt="Lächelnde Frau aus Brasilien">
+<img class="sprecherin" data-lang="pt-BR" data-say="Que bom que você quer aprender a minha língua!" src="../img/sprecherin-portugiesisch-brasilien.jpg" alt="Lächelnde Frau aus Brasilien">
 <h1>🇧🇷 Portugiesisch · Brasilien</h1>
 <div id="voice">Stimmen werden gesucht…</div>
 <label>Tempo: <input type="range" id="rate" min="0.4" max="1.2" step="0.1" value="0.8"> <span id="rv">0.8</span></label>
@@ -250,4 +251,4 @@ function render(){renderTabs();document.getElementById("list").innerHTML=cur().m
 <button onclick="speakId(${p.id})">🔊 Anhören</button><button class="rec" onclick="record(${p.id})">🎙 Nachsprechen</button>
 <button class="st" onclick="cycle(${p.id})">${ST[s]}</button><div class="res" id="r${p.id}"></div></div></div>`}).join("")}
 render();
-</script></body></html>
+</script><script src="../js/sprecherin.js"></script></body></html>

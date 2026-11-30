@@ -1294,12 +1294,13 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      width: 54px;
-      height: 54px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.85);
     }
-    .header h1, .header .subtitle, #audio-info { padding: 0 58px; }
+    .header h1, .header .subtitle, #audio-info { padding: 0 70px; }
+    @keyframes sprPuls{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 14px rgba(74,222,128,0)}}.sprecherin{cursor:pointer}.sprecherin.spricht{animation:sprPuls 1s ease-out infinite}/* 20261130 Begrüßung beim Antippen */
     .lang-links {
       margin-top: 0.4rem;
       font-size: 0.85rem;
@@ -1439,7 +1440,7 @@
 
   <!-- HEADER -->
   <header class="header">
-    <img class="sprecherin" src="img/sprecherin-thai.jpg" alt="Lächelnde Frau aus Thailand">
+    <img class="sprecherin" data-lang="th-TH" data-say="ดีใจที่คุณอยากเรียนภาษาไทยนะคะ" src="img/sprecherin-thai.jpg" alt="Lächelnde Frau aus Thailand">
     <h1>Thai Lernen</h1>
     <div class="subtitle">Deutsch / Englisch &rarr; Thai mit Phonetik &amp; Audio</div>
     <div id="audio-info">Audio: Web Speech API (Thai TH)</div>
@@ -1690,5 +1691,6 @@
   <script src="js/ai-translate.js"></script>
   <script src="js/pronounce.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/sprecherin.js"></script>
 </body>
 </html>
