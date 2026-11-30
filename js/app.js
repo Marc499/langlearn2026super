@@ -308,6 +308,7 @@
             <button class="audio-btn" onclick="playAudio('${escapeAttr(r.th)}')" title="Thai anhören" aria-label="Thai Audio abspielen">
               <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
             </button>
+            <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(r.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
           </div>
           <div class="result-row">
             <span class="result-label">Phonetik:</span>
@@ -624,6 +625,7 @@
                 <button class="audio-btn" onclick="event.stopPropagation(); playAudio('${escapeAttr(p.th)}')" title="Anhören">
                   <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
                 </button>
+                <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(p.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
               </div>
               <div class="result-row phonetic-row">
                 <span class="result-label">Phonetik:</span>
@@ -777,6 +779,7 @@
             <button class="audio-btn" onclick="playAudio('${escapeAttr(p.th)}')" title="Anhören" aria-label="Thai Audio abspielen">
               <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
             </button>
+            <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(p.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
           </div>
           <div class="result-row phonetic-row">
             <span class="result-label">Phonetik:</span>
@@ -838,6 +841,7 @@
             <button class="audio-btn" onclick="playAudio('${escapeAttr(p.th)}')" title="Anhören" aria-label="Thai Audio abspielen">
               <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
             </button>
+            <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(p.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
           </div>
           <div class="result-row phonetic-row">
             <span class="result-label">Phonetik:</span>
@@ -1080,6 +1084,7 @@
             <button class="audio-btn" onclick="playAudio('${escapeAttr(w.th)}')" title="Anhören" aria-label="Thai Audio abspielen">
               <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
             </button>
+            <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(w.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
           </div>
           <div class="result-row">
             <span class="result-label">Phonetik:</span>
@@ -1360,6 +1365,7 @@
             <button class="audio-btn" onclick="playAudio('${escapeAttr(p.th)}')" title="Anhören" aria-label="Thai Audio abspielen">
               <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
             </button>
+            <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(p.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
           </div>
           <div class="result-row phonetic-row">
             <span class="result-label">Phonetik:</span>
@@ -1460,9 +1466,12 @@
         <div class="fc-phonetic">${escapeHtml(c.phonetic)}</div>
         <div class="fc-ww">${escapeHtml(c.wordByWord)}</div>
         <div class="fc-en" style="margin-top:0.8rem">${escapeHtml(c.de)}</div>
-        <button class="audio-btn" style="margin-top:0.8rem" onclick="event.stopPropagation(); playAudio('${escapeAttr(c.th)}')" aria-label="Thai Audio abspielen">
+        <div class="fc-audio">
+        <button class="audio-btn" onclick="event.stopPropagation(); playAudio('${escapeAttr(c.th)}')" aria-label="Thai Audio abspielen">
           <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
         </button>
+        <button class="mic-btn" onclick="event.stopPropagation(); recordThai(this, '${escapeAttr(c.th)}')" title="Aussprache prüfen" aria-label="Aussprache prüfen">🎙</button>
+        </div>
       </div>
       <div class="fc-actions">
         <button class="btn btn-know" onclick="answerCard(true)">✓ Gewusst</button>

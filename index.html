@@ -353,6 +353,41 @@
       animation: pulse 0.8s infinite;
     }
 
+    /* Aussprache prüfen (js/pronounce.js) */
+    .mic-btn {
+      background: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 0.3rem;
+    }
+    .mic-btn.rec { animation: micPulse 0.8s ease-in-out infinite; }
+    @keyframes micPulse { 50% { transform: scale(1.15); background: #e74c3c; } }
+    .fc-audio { display: flex; justify-content: center; margin-top: 0.8rem; }
+    .pron-res {
+      background: #fdf2f2;
+      border-left: 4px solid #c0392b;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      margin: 0.4rem 0;
+      font-size: 0.9rem;
+    }
+    .pron-bar { height: 6px; background: #eadede; border-radius: 3px; margin-top: 0.4rem; overflow: hidden; }
+    .pron-bar div { height: 100%; width: 0; background: #c0392b; }
+    .pron-hint, .pron-lbl { font-size: 0.75rem; color: #7f8c8d; margin-top: 0.3rem; }
+    .pron-score { font-size: 1rem; }
+    .pron-row { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.15rem; }
+    .pron-ch { font-size: 1.35rem; padding: 0 2px; border-radius: 4px; color: var(--thai-color); }
+    .pron-ch.bad { background: #c0392b; color: white; }
     .audio-btn.small {
       width: 30px;
       height: 30px;
@@ -1613,6 +1648,7 @@
         <li>Installieren Sie die "Google Text-to-Speech" App (meist vorinstalliert)</li>
         <li>Laden Sie in den Android-Einstellungen unter "Sprachen" das Thai-Sprachpaket herunter</li>
         <li>Der große Lautsprecher-Button spielt Thai-Audio ab</li>
+        <li>Der rote 🎙-Button prüft deine Aussprache: nach dem Ton Thai sprechen, danach Trefferquote, falsche Zeichen sind rot markiert (nur in Chrome)</li>
         <li>Der kleine Button liest die Phonetik auf Englisch vor</li>
       </ul>
     </div>
@@ -1634,6 +1670,7 @@
   <script src="js/auth.js"></script>
   <script src="js/gamification.js"></script>
   <script src="js/ai-translate.js"></script>
+  <script src="js/pronounce.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
