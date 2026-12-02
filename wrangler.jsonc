@@ -7,6 +7,11 @@
   // ist diese Datei ohne Bedeutung.
   "name": "langlearn2026super",
   "compatibility_date": "2026-11-01",
+  // Erreichbar unter langlearn2026super.<konto>.workers.dev
+  "workers_dev": true,
+  // Vorschau-Adressen je Version AUS: sie hätten eine eigene Adresse, die der
+  // Cloudflare-Access-Schutz pro Sprache nicht abdeckt.
+  "preview_urls": false,
   "assets": {
     "directory": "./",
     // Keine Single-Page-App: unbekannte Pfade nicht auf index.html umbiegen.
