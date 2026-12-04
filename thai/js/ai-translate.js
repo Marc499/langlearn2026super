@@ -4,7 +4,7 @@
  * - Der API-Schlüssel wird NUR lokal auf dem Gerät gespeichert (localStorage)
  *   und landet nie im Code oder auf GitHub.
  * - Anbieter wird automatisch am Schlüssel erkannt:
- *     "AIza..." -> Google Gemini (kostenloses Kontingent)
+ *     alles andere (meist "AIza...") -> Google Gemini (kostenloses Kontingent)
  *     "sk-..."  -> OpenAI (gpt-4o-mini, sehr günstig)
  * - Liefert Thai-Schrift, Phonetik UND Wort-für-Wort in einer Anfrage,
  *   im selben Format wie das Offline-Wörterbuch.
@@ -35,9 +35,12 @@ const AI_TRANSLATE = (function () {
 
   function provider() {
     const key = getKey();
-    if (key.startsWith('AIza')) return 'gemini';
+    if (!key) return null;
+    // OpenAI-Schlüssel beginnen mit "sk-". Alles andere wird als Gemini-Schlüssel versucht:
+    // Google vergibt nicht mehr nur "AIza..."-Schlüssel. Ob er gilt, zeigt erst die erste Anfrage.
     if (key.startsWith('sk-')) return 'openai';
-    return key ? 'unbekannt' : null;
+    if (/\s/.test(key) || key.length < 20) return 'unbekannt';
+    return 'gemini';
   }
 
   function providerName() {
@@ -79,10 +82,11 @@ const AI_TRANSLATE = (function () {
     let lastError = 'Gemini nicht erreichbar.';
     for (const model of GEMINI_MODELS) {
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model +
-        ':generateContent?key=' + encodeURIComponent(key);
+        ':generateContent';
       const res = await fetchWithTimeout(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // Schlüssel im Header statt in der Adresse: so empfiehlt es Google, gilt für alle Schlüsselformate
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: body
       });
       if (res.status === 404) { lastError = 'Modell ' + model + ' nicht gefunden.'; continue; }
@@ -158,7 +162,7 @@ const AI_TRANSLATE = (function () {
     let text;
     if (p === 'gemini') text = await callGemini(query, key);
     else if (p === 'openai') text = await callOpenAI(query, key);
-    else throw new Error('Schlüsselformat nicht erkannt (erwartet "AIza..." für Gemini oder "sk-..." für OpenAI).');
+    else throw new Error('Das sieht nicht wie ein API-Schlüssel aus. Bitte den Schlüssel neu kopieren und einfügen.');
     return parseResult(text, query);
   }
 
@@ -175,7 +179,7 @@ const AI_TRANSLATE = (function () {
       if (hasKey()) {
         const p = provider();
         if (p === 'unbekannt') {
-          status.textContent = '⚠️ Schlüssel gespeichert, aber Format nicht erkannt (erwartet "AIza..." oder "sk-...").';
+          status.textContent = '⚠️ Das sieht nicht wie ein API-Schlüssel aus (zu kurz oder mit Leerzeichen). Bitte nur den Schlüssel selbst einfügen.';
           status.className = 'ai-status warn';
         } else {
           status.textContent = '✅ ' + providerName() + '-Schlüssel aktiv (nur auf diesem Gerät gespeichert).';
@@ -187,7 +191,7 @@ const AI_TRANSLATE = (function () {
       } else {
         status.textContent = 'Kein Schlüssel hinterlegt – es wird nur das Offline-Wörterbuch genutzt.';
         status.className = 'ai-status';
-        input.placeholder = 'AIza... (Gemini, gratis) oder sk-... (OpenAI)';
+        input.placeholder = 'Gemini-Schlüssel (gratis) oder sk-... (OpenAI)';
         removeBtn.style.display = 'none';
       }
     }
