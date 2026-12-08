@@ -1216,6 +1216,71 @@ const DICTIONARY = {
       th: "พูด ว่า อย่างไร",
       phonetic: "phûut wâa yàang-rai",
       wordByWord: "sprechen sagen wie"
+    },
+    // ==================== SPEZIALSÄTZE (eigene Sätze, Feld cat) | 20261208 ====================
+    {
+      cat: "Spezialsätze",
+      de: "wenn eine frau nicht da ist wenn der mann sie braucht ist sie keine gute frau",
+      en: "if a woman is not there when the man needs her she is not a good woman",
+      th: "ถ้า ผู้หญิง ไม่ อยู่ ตอน ที่ ผู้ชาย ต้องการ เธอ ก็ ไม่ ใช่ ผู้หญิง ที่ ดี",
+      phonetic: "thâa phûu-yǐng mâi yùu dtɔɔn thîi phûu-chaai dtɔ̂ng-gaan thəə gɔ̂ɔ mâi châi phûu-yǐng thîi dii",
+      wordByWord: "wenn Frau nicht da-sein Zeit als Mann brauchen sie dann nicht sein Frau die gut"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "wenn eine frau nicht da ist",
+      en: "if a woman is not there",
+      th: "ถ้า ผู้หญิง ไม่ อยู่",
+      phonetic: "thâa phûu-yǐng mâi yùu",
+      wordByWord: "wenn Frau nicht da-sein"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "wenn der mann sie braucht",
+      en: "when the man needs her",
+      th: "ตอน ที่ ผู้ชาย ต้องการ เธอ",
+      phonetic: "dtɔɔn thîi phûu-chaai dtɔ̂ng-gaan thəə",
+      wordByWord: "Zeit als Mann brauchen sie"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "dann ist sie keine gute frau",
+      en: "then she is not a good woman",
+      th: "ก็ ไม่ ใช่ ผู้หญิง ที่ ดี",
+      phonetic: "gɔ̂ɔ mâi châi phûu-yǐng thîi dii",
+      wordByWord: "dann nicht sein Frau die gut"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "das ist natürlich nicht ernst gemeint",
+      en: "of course i am only joking",
+      th: "แน่นอน ว่า ผม ล้อเล่น",
+      phonetic: "nɛ̂ɛ-nɔɔn wâa phǒm lɔ́ɔ-lên",
+      wordByWord: "natürlich dass ich scherzen"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "ich weiß ja dass du mich vermisst",
+      en: "i know that you miss me",
+      th: "ผม รู้ ว่า เธอ คิดถึง ผม",
+      phonetic: "phǒm rúu wâa thəə khít-thʉ̌ng phǒm",
+      wordByWord: "ich wissen dass du vermissen mich"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "das ist nicht ernst gemeint denn ich weiß ja dass du mich vermisst",
+      en: "i am only joking because i know that you miss me",
+      th: "ผม แค่ ล้อเล่น นะ เพราะ ผม รู้ ว่า เธอ คิดถึง ผม",
+      phonetic: "phǒm khɛ̂ɛ lɔ́ɔ-lên ná phrɔ́ phǒm rúu wâa thəə khít-thʉ̌ng phǒm",
+      wordByWord: "ich nur scherzen (Partikel) weil ich wissen dass du vermissen mich"
+    },
+    {
+      cat: "Spezialsätze",
+      de: "du vermisst mich doch oder",
+      en: "you miss me right",
+      th: "เธอ คิดถึง ผม ใช่ ไหม",
+      phonetic: "thəə khít-thʉ̌ng phǒm châi mǎi",
+      wordByWord: "du vermissen mich richtig Frage"
     }
   ],
 

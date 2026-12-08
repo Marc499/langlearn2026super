@@ -565,7 +565,8 @@
       // Derive category from position in array
       let cat = 'Allgemein';
       const de = phrase.de.toLowerCase();
-      if (['hallo', 'guten morgen', 'guten abend', 'gute nacht', 'wie geht es ihnen', 'mir geht es gut', 'auf wiedersehen', 'tschüss', 'bis später'].includes(de)) cat = 'Begrüßungen';
+      if (phrase.cat) cat = phrase.cat; // 20261208 eigene Kategorie, z. B. Spezialsätze
+      else if (['hallo', 'guten morgen', 'guten abend', 'gute nacht', 'wie geht es ihnen', 'mir geht es gut', 'auf wiedersehen', 'tschüss', 'bis später'].includes(de)) cat = 'Begrüßungen';
       else if (['danke', 'vielen dank', 'bitte', 'entschuldigung', 'es tut mir leid', 'kein problem', 'bitte schön', 'gern geschehen'].includes(de)) cat = 'Höflichkeit';
       else if (['ich heiße', 'wie heißen sie', 'freut mich', 'ich komme aus deutschland', 'ich bin deutscher', 'ich lerne thai'].includes(de)) cat = 'Vorstellung';
       else if (['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'hundert', 'tausend'].includes(de)) cat = 'Zahlen';
