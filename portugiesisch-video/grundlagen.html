@@ -60,6 +60,8 @@ label{display:inline-block;margin:2px 14px 2px 0}
 <label>Sprechzeit (s): <input type="number" id="win" min="3" max="20" value="7" style="width:50px"></label>
 <label>Schwelle %: <input type="number" id="thr" min="30" max="100" value="70" style="width:55px"></label>
 <label>⚡ Pause schnell (s): <input type="number" id="qpause" min="1" max="20" step="0.5" value="3" style="width:55px"></label>
+<label><input type="checkbox" id="qcode" checked> 🎙 Code-Abfrage beim Schnell lernen</label>
+<details><summary>Code-Abfrage: was du sagen kannst</summary>Nach dem zweiten Portugiesisch fragt die App „Code?“ und hört 4 Sekunden zu (englische Wörter):<br><b>now</b> = Satz sofort nochmal · <b>10 minutes</b> = in 10 Minuten wieder · <b>hour</b> = in einer Stunde · <b>day</b> = morgen · <b>not</b> = Stern weg, nicht mehr schnell lernen. Sagst du nichts davon, geht es nach 4 Sekunden weiter.</details>
 <details><summary>So liest du die Aussprachehilfe</summary><!-- 20261111:1000 NEU -->
 <b>GROSS</b> = betonte Silbe · <b>ã õ ẽ ũ</b> = durch die Nase, ohne „ng“ am Ende · <b>sch</b> wie in „Schule“, <b>sh</b> weich wie in „Garage“ ·
 <b>Unbetonte Vokale werden verschluckt</b>: das <i>e</i> am Wortende hört man kaum (<i>noite</i> ≈ NOJT) · <b>sch</b> auch für <i>s</i> am Silbenende (<i>mais</i> ≈ majsch) · <b>nj</b> wie in „Champagner“, <b>lj</b> wie in „Familie“ ·
@@ -88,7 +90,7 @@ const CHAPTERS=[
 {id:"gruss",name:"Begrüßen & Kennenlernen",info:"Guten Tag, wie geht's, sich vorstellen. In Portugal sagt man „tu“ zu Freunden und Jüngeren; zu Fremden höflich ohne Anrede: „Como está?“ statt „Como estás?“."},
 {id:"bar",name:"Café & Bar",info:"„Um café“ ist in Portugal ein Espresso, „um galão“ Milchkaffee im Glas. Kleines Fassbier heißt in Lissabon „imperial“, in Porto „fino“. Toilette = „casa de banho“."},
 {id:"flug",name:"Flughafen & Ankommen",info:"Gate, Gepäck, Bus, Metro, Taxi. In Portugal heißt der Bus „autocarro“ und man „apanha“ ihn (nimmt ihn)."},
-{id:"fav",name:"⭐ Favoriten",info:"Deine markierten Sätze (Stern bei einem Satz antippen). „⚡ Schnell lernen“ spielt sie ohne Spracherkennung in Schleife: Deutsch – Pause – Portugiesisch – Pause – Portugiesisch – Pause – nächster Satz."}
+{id:"fav",name:"⭐ Favoriten",info:"Deine markierten Sätze (Stern bei einem Satz antippen). „⚡ Schnell lernen“ spielt sie ohne Spracherkennung in Schleife: Deutsch – Pause – Portugiesisch – Pause – Portugiesisch – „Code?“ (now / 10 minutes / hour / day / not) – nächster Satz."}
 ];
 // Felder: id · ch Kapitel · de Deutsch · pt Portugiesisch (Portugal) · ip Aussprachehilfe · w Wörter [Wort, Aussprache, Bedeutung]
 const phrases=[
@@ -168,28 +170,63 @@ let fav={};try{fav=JSON.parse(localStorage.getItem(LANG.key+"Fav")||"{}")}catch(
 const favList=()=>phrases.filter(p=>fav[p.id]);
 const inChap=id=>id==="fav"?favList():phrases.filter(p=>p.ch===id);
 const cur=()=>inChap(chap);
-function toggleFav(id){if(fav[id])delete fav[id];else fav[id]=1;try{localStorage.setItem(LANG.key+"Fav",JSON.stringify(fav))}catch(e){}render()}
+function toggleFav(id){if(fav[id])delete fav[id];else{fav[id]=1;if(typeof due!=="undefined"){delete due[id];saveDue()}}try{localStorage.setItem(LANG.key+"Fav",JSON.stringify(fav))}catch(e){}render()}
 let mode=null,runToken=0,wakeLock=null;
 function syncBar(){document.getElementById("stopbar").hidden=!running}
 async function keepAwake(on){try{if(on&&navigator.wakeLock)wakeLock=await navigator.wakeLock.request("screen");else if(!on&&wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
 function stopAll(){if(!running)return;if(mode==="quick")toggleQuick();else toggleGuide()}
+// 20261208 NEU Code-Abfrage: nach dem zweiten Portugiesisch "Code" sagen, 4 s auf Stichwort hören
+// now = Satz sofort nochmal · 10 minutes / hour / day = erst dann wieder · not = aus Schnell lernen nehmen · nichts = weiter
+let due={};try{due=JSON.parse(localStorage.getItem(LANG.key+"Due")||"{}")}catch(e){}
+function saveDue(){try{localStorage.setItem(LANG.key+"Due",JSON.stringify(due))}catch(e){}}
+const isDue=p=>!(due[p.id]>Date.now());
+function dueTxt(id){const t=due[id]-Date.now();if(!(t>0))return"";const m=Math.ceil(t/60000);
+return "⏰ "+(m<60?m+" Min":m<1440?Math.round(m/60)+" Std":Math.round(m/1440)+" Tag"+(m>=2880?"e":""))}
+const KW=[["not",/\b(not|knot|nod|never|nope)\b/],["now",/\b(now|again)\b/],["10min",/\b(10|ten|tan|minutes?)\b/],["hour",/\b(hour|hours|our|ours)\b/],["day",/\b(day|days|today)\b/]];
+const KWDE={now:"Sofort nochmal.","10min":"In zehn Minuten wieder.",hour:"In einer Stunde wieder.",day:"Morgen wieder.",not:"Nicht mehr."};
+let kwRec=null;
+function listenKeyword(ms){return new Promise(res=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){wait(ms/1000).then(()=>res(null));return}
+let done=false,heard="";const fin=k=>{if(done)return;done=true;clearTimeout(t);try{kwRec&&kwRec.abort()}catch(e){}kwRec=null;dbg(heard?"Gehört: "+heard:"");res(k)};
+const t=setTimeout(()=>fin(null),ms);
+const test=txt=>{const x=txt.toLowerCase();for(const [k,re] of KW)if(re.test(x))return k;return null};
+function start(){if(done)return;const r=new SR();kwRec=r;r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
+r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)for(let j=0;j<e.results[i].length;j++){const tx=e.results[i][j].transcript;heard=tx;const k=test(tx);if(k){fin(k);return}}};
+r.onerror=e=>{if(ERR[e.error])fin(null)};r.onend=()=>{if(!done)setTimeout(start,150)};
+try{r.start()}catch(e){}}
+start()})}
 async function toggleQuick(){const b=document.getElementById("quick");
-if(running){if(mode!=="quick")return;running=false;runToken++;speechSynthesis.cancel();b.textContent="⚡ Schnell lernen";b.className="";mark(null);panel("Gestoppt.");syncBar();keepAwake(false);return}
+if(running){if(mode!=="quick")return;running=false;runToken++;speechSynthesis.cancel();try{kwRec&&kwRec.abort()}catch(e){}b.textContent="⚡ Schnell lernen";b.className="";mark(null);panel("Gestoppt.");syncBar();keepAwake(false);render();return}
 if(!favList().length){panel("Noch keine Favoriten. Tippe bei den Sätzen, die du schnell lernen willst, auf den Stern ☆.");return}
 if(chap!=="fav")setChapter("fav");
 running=true;mode="quick";const my=++runToken,alive=()=>running&&runToken===my;
 b.textContent="■ Stopp";b.className="run";syncBar();keepAwake(true);
 const Q=()=>Math.max(1,parseFloat(document.getElementById("qpause").value)||3);
+const ask=()=>document.getElementById("qcode").checked;
 let round=0;
-while(alive()){const list=favList();if(!list.length)break;round++;
-for(let i=0;i<list.length&&alive();i++){const p=list[i];mark(p.id);
+while(alive()){const all=favList();if(!all.length)break;
+const list=all.filter(isDue);
+if(!list.length){const next=Math.min(...all.map(p=>due[p.id]||0)),m=Math.max(1,Math.ceil((next-Date.now())/60000));
+panel("⏰ Alle Favoriten sind erst später wieder dran. Nächster in "+m+" Min. Ich warte – oder Stopp drücken.");render();await wait(5);continue}
+round++;
+for(let i=0;i<list.length&&alive();i++){const p=list[i];if(!fav[p.id]||!isDue(p))continue;mark(p.id);
 const head="⚡ Satz "+(i+1)+"/"+list.length+" · Runde "+round+"<br>";
 panel(head+"🇩🇪 "+esc(p.de));await de(p.de);if(!alive())break;
 await wait(Q());if(!alive())break;
 panel(head+"🇩🇪 "+esc(p.de)+"<br>"+LANG.flag+" <b>"+esc(p.pt)+"</b><br>"+esc(p.ip));await tl(p.pt);if(!alive())break;
 await wait(Q());if(!alive())break;
 await tl(p.pt);if(!alive())break;
-await wait(Q())}}
+if(!ask()){await wait(Q());continue}
+panel(head+LANG.flag+" <b>"+esc(p.pt)+"</b><br>🎙 Code? <small>now · 10 minutes · hour · day · not</small>",true);
+await de("Code?");if(!alive())break;
+const k=await listenKeyword(4000);if(!alive())break;
+panel(head+LANG.flag+" <b>"+esc(p.pt)+"</b>");
+if(!k)continue;
+await de(KWDE[k]);
+if(k==="now"){i--;continue}
+if(k==="not"){delete fav[p.id];delete due[p.id];try{localStorage.setItem(LANG.key+"Fav",JSON.stringify(fav))}catch(e){}}
+else due[p.id]=Date.now()+({"10min":10,hour:60,day:1440}[k])*60000;
+saveDue();render();mark(p.id)}}
 if(runToken===my&&running){running=false;b.textContent="⚡ Schnell lernen";b.className="";mark(null);panel("Fertig.");syncBar();keepAwake(false)}}
 const byId=id=>phrases.find(x=>x.id===id);
 // 20261111:1000 GEÄNDERT Funktion findVoice(): zuerst Brasilien-Stimme, sonst Portugal-Stimme mit Warnung
@@ -308,7 +345,7 @@ function setChapter(id){if(running)return;chap=id;try{localStorage.setItem(LANG.
 function reveal(id,force){const open=force??!shown.has(id);open?shown.add(id):shown.delete(id);
 const c=document.querySelector('.card[data-id="'+id+'"]');if(!c)return;c.querySelector(".more").hidden=!open;c.querySelector(".hint").textContent=open?"zudecken":"antippen zum Aufdecken"}
 function render(){renderTabs();document.getElementById("list").innerHTML=cur().map((p,i)=>{const s=status[p.id]||"NONE",open=shown.has(p.id);return `
-<div class="card ${s}" data-id="${p.id}"><div class="q" onclick="reveal(${p.id})"><span>${i+1}. ${esc(p.de)}</span><span class="qr"><span class="hint">${open?"zudecken":"antippen zum Aufdecken"}</span><button class="fav${fav[p.id]?" on":""}" title="Favorit für Schnell lernen" onclick="event.stopPropagation();toggleFav(${p.id})">${fav[p.id]?"★":"☆"}</button></span></div>
+<div class="card ${s}" data-id="${p.id}"><div class="q" onclick="reveal(${p.id})"><span>${i+1}. ${esc(p.de)}</span><span class="qr"><span class="hint">${open?"zudecken":"antippen zum Aufdecken"}</span><small style="color:#a78bfa">${fav[p.id]?dueTxt(p.id):""}</small><button class="fav${fav[p.id]?" on":""}" title="Favorit für Schnell lernen" onclick="event.stopPropagation();toggleFav(${p.id})">${fav[p.id]?"★":"☆"}</button></span></div>
 <div class="more"${open?"":" hidden"}>
 <div class="tl" onclick="speakId(${p.id})">${esc(p.pt)}</div><div class="ip">${esc(p.ip)}</div>
 <div class="words">${p.w.map((x,k)=>`<div class="w" onclick="speakId(${p.id},${k})"><div class="c">${esc(x[0])}</div><div class="p">${esc(x[1])}</div><div class="g">${esc(x[2])}</div></div>`).join("")}</div>
