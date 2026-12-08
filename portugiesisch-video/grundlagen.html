@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!-- portugiesisch-video/grundlagen.html | 20261208 NEU: Trainer Portugiesisch (Portugal, pt-PT), Kopie von portugiesisch-brasilien/index.html.
+     Liegt absichtlich im Ordner portugiesisch-video/: dieselbe Cloudflare-Access-Anwendung schützt es, keine neue nötig.
+     GEÄNDERT gegenüber Brasilien: LANG, CHAPTERS, phrases, Aussprachehilfe, Umschalter Grundlagen/Video oben. -->
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portugiesisch lernen – Portugal</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
+.wrap{max-width:720px;margin:auto}
+h1{margin:0 0 4px;color:#f8fafc}#voice{font-size:13px;margin-bottom:12px}
+.ok{color:#4ade80}.warn{color:#fbbf24}
+.card{background:#1e293b;border-radius:12px;padding:16px;margin:12px 0;border-left:6px solid #94a3b8}
+.card.LEARNING{border-color:#f59e0b}.card.LEARNED{border-color:#22c55e}.card.active{outline:3px solid #38bdf8}
+.tl{font-size:30px;margin:6px 0;cursor:pointer;color:#fde68a}.ip{font-size:18px;color:#38bdf8}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.w{background:#0f172a;border-radius:8px;padding:6px 10px;text-align:center;cursor:pointer}
+.w .c{font-size:20px}.w .p{font-size:13px;color:#38bdf8}.w .g{font-size:12px;color:#cbd5e1}
+button{background:#0369a1;color:#fff;border:0;border-radius:8px;padding:8px 12px;margin:4px 4px 0 0;cursor:pointer;font-size:14px}
+button.rec{background:#b91c1c}button.st{background:#475569}
+#guide{background:#16a34a;font-size:18px;padding:12px 18px}#guide.run{background:#b91c1c}
+#panel{background:#1e293b;border-radius:12px;padding:14px;margin:12px 0;font-size:18px;min-height:28px}
+#panel.mic{background:#7f1d1d}
+#bar{height:8px;background:#334155;border-radius:4px;margin-top:8px;overflow:hidden;display:none}
+#bar div{height:100%;background:#f87171;width:0%}
+#dbg{font-size:12px;color:#64748b;margin-top:6px}
+.res{margin-top:8px;font-size:15px}
+.cmp{display:grid;gap:6px;margin-top:8px}
+.cmp .lbl{font-size:12px;color:#94a3b8}
+.row{display:flex;flex-wrap:wrap;gap:4px}
+.wd{font-size:20px;padding:2px 6px;border-radius:6px;background:#0f172a}/* 20261111:1000 Wort statt Zeichen */
+.wd.bad{background:#7f1d1d;color:#fecaca}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+#tabs button{background:#1e293b;border:1px solid #334155;color:#cbd5e1;margin:0;display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px}
+#tabs button small{font-size:11px;color:#64748b}
+#tabs button.on{background:#14532d;border-color:#4ade80;color:#fff}#tabs button.on small{color:#bbf7d0}
+#chinfo{font-size:13px;color:#94a3b8;margin:4px 0 0}
+.card .q{font-size:21px;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .q .hint{font-size:12px;color:#64748b;white-space:nowrap}
+.card .more{margin-top:8px;border-top:1px solid #334155;padding-top:8px}
+details{font-size:13px;color:#94a3b8;margin:8px 0}details b{color:#e2e8f0}/* 20261111:1000 NEU Lesehilfe Aussprache */
+label{display:inline-block;margin:2px 14px 2px 0}
+.ptnav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.ptnav a{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:6px 12px;color:#cbd5e1;text-decoration:none;font-size:14px}.ptnav a.on{background:#14532d;border-color:#4ade80;color:#fff}/* 20261208 Umschalter Grundlagen/Video */
+.wrap{position:relative}.sprecherin{position:absolute;top:0;right:0;width:92px;height:92px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.45)}.wrap>h1,.wrap>#voice,.wrap>.ptnav{padding-right:104px}/* 20261130 Bild oben rechts */
+@keyframes sprPuls{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 14px rgba(74,222,128,0)}}.sprecherin{cursor:pointer}.sprecherin.spricht{animation:sprPuls 1s ease-out infinite}/* 20261130 Begrüßung beim Antippen */
+</style></head><body><div class="wrap">
+<a href="../" style="color:#94a3b8;font-size:14px;text-decoration:none">← Alle Sprachen</a>
+<img class="sprecherin" data-lang="pt-PT" data-say="Que bom que queres aprender a minha língua!" src="../img/sprecherin-portugiesisch-video.jpg" alt="Lächelnde Frau aus Portugal">
+<h1>🇵🇹 Portugiesisch · Portugal</h1>
+<nav class="ptnav"><a class="on">💬 Grundlagen &amp; Begegnungen</a><a href="./">🎬 Mit Video</a></nav>
+<div id="voice">Stimmen werden gesucht…</div>
+<label>Tempo: <input type="range" id="rate" min="0.4" max="1.2" step="0.1" value="0.8"> <span id="rv">0.8</span></label>
+<label>Pause (s): <input type="number" id="pause" min="2" max="30" value="10" style="width:50px"></label>
+<label>Pause nach Versuch (s): <input type="number" id="pause2" min="1" max="15" value="4" style="width:50px"></label>
+<label>Sprechzeit (s): <input type="number" id="win" min="3" max="20" value="7" style="width:50px"></label>
+<label>Schwelle %: <input type="number" id="thr" min="30" max="100" value="70" style="width:55px"></label>
+<details><summary>So liest du die Aussprachehilfe</summary><!-- 20261111:1000 NEU -->
+<b>GROSS</b> = betonte Silbe · <b>ã õ ẽ ũ</b> = durch die Nase, ohne „ng“ am Ende · <b>sch</b> wie in „Schule“, <b>sh</b> weich wie in „Garage“ ·
+<b>Unbetonte Vokale werden verschluckt</b>: das <i>e</i> am Wortende hört man kaum (<i>noite</i> ≈ NOJT) · <b>sch</b> auch für <i>s</i> am Silbenende (<i>mais</i> ≈ majsch) · <b>nj</b> wie in „Champagner“, <b>lj</b> wie in „Familie“ ·
+<b>u</b>: unbetontes <i>o</i> klingt wie u (<i>obrigado</i> ≈ u-bri-GA-du) · <b>rr</b> = Rachen-r wie im Deutschen · <b>s</b> = stimmhaftes s wie in „Sonne“, <b>ss</b> = scharfes s · <b>ä</b> = offenes e.
+</details>
+<div id="tabs"></div><div id="chinfo"></div>
+<div><button id="guide" onclick="toggleGuide()">▶ Kapitel geführt üben</button> <button class="st" onclick="micTest()">🎤 Mikrofon testen</button></div>
+<div id="panel">Wähle ein Kapitel und drücke „Kapitel geführt üben“. Alle Ansagen kommen gesprochen – du musst nichts lesen.</div>
+<div id="bar"><div></div></div>
+<div id="dbg"></div>
+<div id="list"></div></div>
+<script>
+// 20261111:1000 NEU Sprachobjekt – für Portugal/Thai nur diesen Block, CHAPTERS und phrases tauschen
+const LANG={
+code:"pt-PT",            // Sprachausgabe + Spracherkennung
+key:"ptpt",              // eigener Lernstand, getrennt von Brasilien
+flag:"🇵🇹",name:"Portugiesisch",
+voiceOk:v=>/pt[-_]PT/i.test(v.lang)||/Portugal/i.test(v.name),
+voiceFallback:v=>/^pt/i.test(v.lang),
+voiceWarn:"klingt brasilianisch, nicht europäisch",
+testPhrase:{pt:"Olá, tudo bem?",ip:"o-LA, TU-du bãj"}
+};
+const CHAPTERS=[
+{id:"basis",name:"Grundlagen",info:"Ja, Nein, Bitte, Danke, Entschuldigung – das Wichtigste zuerst. Als Mann sagst du „obrigado“, als Frau „obrigada“."},
+{id:"gruss",name:"Begrüßen & Kennenlernen",info:"Guten Tag, wie geht's, sich vorstellen. In Portugal sagt man „tu“ zu Freunden und Jüngeren; zu Fremden höflich ohne Anrede: „Como está?“ statt „Como estás?“."},
+{id:"bar",name:"Café & Bar",info:"„Um café“ ist in Portugal ein Espresso, „um galão“ Milchkaffee im Glas. Kleines Fassbier heißt in Lissabon „imperial“, in Porto „fino“. Toilette = „casa de banho“."},
+{id:"flug",name:"Flughafen & Ankommen",info:"Gate, Gepäck, Bus, Metro, Taxi. In Portugal heißt der Bus „autocarro“ und man „apanha“ ihn (nimmt ihn)."}
+];
+// Felder: id · ch Kapitel · de Deutsch · pt Portugiesisch (Portugal) · ip Aussprachehilfe · w Wörter [Wort, Aussprache, Bedeutung]
+const phrases=[
+// --- Grundlagen
+{id:101,ch:"basis",de:"Ja.",pt:"Sim.",ip:"sĩ",w:[["sim","sĩ","ja"]]},
+{id:102,ch:"basis",de:"Nein.",pt:"Não.",ip:"nãu",w:[["não","nãu","nein"]]},
+{id:103,ch:"basis",de:"Ja, bitte.",pt:"Sim, por favor.",ip:"sĩ, pur fa-VOR",w:[["sim","sĩ","ja"],["por","pur","für"],["favor","fa-VOR","Gefallen"]]},
+{id:104,ch:"basis",de:"Nein, danke.",pt:"Não, obrigado.",ip:"nãu, u-bri-GA-du",w:[["não","nãu","nein"],["obrigado","u-bri-GA-du","danke"]]},
+{id:105,ch:"basis",de:"Vielleicht.",pt:"Talvez.",ip:"tal-VESCH",w:[["talvez","tal-VESCH","vielleicht"]]},
+{id:106,ch:"basis",de:"Vielen Dank.",pt:"Muito obrigado.",ip:"MŨJ-tu u-bri-GA-du",w:[["muito","MŨJ-tu","sehr, viel"],["obrigado","u-bri-GA-du","danke"]]},
+{id:107,ch:"basis",de:"Gern geschehen.",pt:"De nada.",ip:"de NA-da",w:[["de","de","von"],["nada","NA-da","nichts"]]},
+{id:108,ch:"basis",de:"Entschuldigung! (tut mir leid / hallo, Sie da)",pt:"Desculpe!",ip:"desch-KULP",w:[["desculpe","desch-KULP","entschuldigen Sie"]]},
+{id:109,ch:"basis",de:"Darf ich mal vorbei?",pt:"Com licença.",ip:"kõ li-SẼ-ssa",w:[["com","kõ","mit"],["licença","li-SẼ-ssa","Erlaubnis"]]},
+{id:110,ch:"basis",de:"In Ordnung.",pt:"Está bem.",ip:"schTA bãj",w:[["está","schTA","ist"],["bem","bãj","gut"]]},
+{id:111,ch:"basis",de:"Natürlich!",pt:"Claro!",ip:"KLA-ru",w:[["claro","KLA-ru","klar"]]},
+{id:112,ch:"basis",de:"Ich weiß nicht.",pt:"Não sei.",ip:"nãu ssäj",w:[["não","nãu","nicht"],["sei","ssäj","ich weiß"]]},
+{id:113,ch:"basis",de:"Ich verstehe nicht.",pt:"Não percebo.",ip:"nãu per-SE-bu",w:[["não","nãu","nicht"],["percebo","per-SE-bu","ich verstehe"]]},
+{id:114,ch:"basis",de:"Können Sie langsamer sprechen?",pt:"Pode falar mais devagar?",ip:"POD fa-LAR majsch de-va-GAR",w:[["pode","POD","können Sie"],["falar","fa-LAR","sprechen"],["mais","majsch","mehr"],["devagar","de-va-GAR","langsam"]]},
+{id:115,ch:"basis",de:"Noch einmal, bitte.",pt:"Outra vez, por favor.",ip:"O-tra vesch, pur fa-VOR",w:[["outra","O-tra","andere"],["vez","vesch","Mal"],["por favor","pur fa-VOR","bitte"]]},
+{id:116,ch:"basis",de:"Sprechen Sie Englisch?",pt:"Fala inglês?",ip:"FA-la ĩ-GLESCH",w:[["fala","FA-la","sprechen Sie"],["inglês","ĩ-GLESCH","Englisch"]]},
+// --- Begrüßen & Kennenlernen
+{id:201,ch:"gruss",de:"Hallo!",pt:"Olá!",ip:"o-LA",w:[["olá","o-LA","hallo"]]},
+{id:202,ch:"gruss",de:"Guten Morgen.",pt:"Bom dia.",ip:"bõ DI-a",w:[["bom","bõ","gut"],["dia","DI-a","Tag"]]},
+{id:203,ch:"gruss",de:"Guten Tag (ab Mittag).",pt:"Boa tarde.",ip:"BO-a TARD",w:[["boa","BO-a","gut"],["tarde","TARD","Nachmittag"]]},
+{id:204,ch:"gruss",de:"Guten Abend. / Gute Nacht.",pt:"Boa noite.",ip:"BO-a NOJT",w:[["boa","BO-a","gut"],["noite","NOJT","Abend, Nacht"]]},
+{id:205,ch:"gruss",de:"Wie geht es Ihnen?",pt:"Como está?",ip:"KO-mu schTA",w:[["como","KO-mu","wie"],["está","schTA","geht es Ihnen"]]},
+{id:206,ch:"gruss",de:"Wie geht's dir?",pt:"Como estás?",ip:"KO-mu schTASCH",w:[["como","KO-mu","wie"],["estás","schTASCH","geht es dir"]]},
+{id:207,ch:"gruss",de:"Alles gut?",pt:"Tudo bem?",ip:"TU-du bãj",w:[["tudo","TU-du","alles"],["bem","bãj","gut"]]},
+{id:208,ch:"gruss",de:"Mir geht's gut, danke. Und dir?",pt:"Estou bem, obrigado. E tu?",ip:"schTO bãj, u-bri-GA-du. i TU",w:[["estou","schTO","ich bin"],["bem","bãj","gut"],["obrigado","u-bri-GA-du","danke"],["e","i","und"],["tu","TU","du"]]},
+{id:209,ch:"gruss",de:"Es geht so.",pt:"Mais ou menos.",ip:"majs o ME-nusch",w:[["mais","majs","mehr"],["ou","o","oder"],["menos","ME-nusch","weniger"]]},
+{id:210,ch:"gruss",de:"Wie heißt du?",pt:"Como te chamas?",ip:"KO-mu te SCHA-masch",w:[["como","KO-mu","wie"],["te","te","dich"],["chamas","SCHA-masch","nennst"]]},
+{id:211,ch:"gruss",de:"Ich heiße Marc.",pt:"Chamo-me Marc.",ip:"SCHA-mu-me Marc",w:[["chamo-me","SCHA-mu-me","ich nenne mich"],["Marc","Marc","Marc"]]},
+{id:212,ch:"gruss",de:"Freut mich!",pt:"Muito prazer!",ip:"MŨJ-tu pra-SER",w:[["muito","MŨJ-tu","sehr"],["prazer","pra-SER","Vergnügen"]]},
+{id:213,ch:"gruss",de:"Ich bin Deutscher.",pt:"Sou alemão.",ip:"so a-le-MÃU",w:[["sou","so","ich bin"],["alemão","a-le-MÃU","Deutscher"]]},
+{id:214,ch:"gruss",de:"Ich komme aus Hamburg.",pt:"Sou de Hamburgo.",ip:"so de ã-BUR-gu",w:[["sou","so","ich bin"],["de","de","aus"],["Hamburgo","ã-BUR-gu","Hamburg"]]},
+{id:215,ch:"gruss",de:"Ich lerne Portugiesisch.",pt:"Estou a aprender português.",ip:"schTO a a-prẽ-DER pur-tu-GESCH",w:[["estou a","schTO a","ich bin dabei"],["aprender","a-prẽ-DER","lernen"],["português","pur-tu-GESCH","Portugiesisch"]]},
+{id:216,ch:"gruss",de:"Bist du von hier?",pt:"És daqui?",ip:"äsch da-KI",w:[["és","äsch","bist du"],["daqui","da-KI","von hier"]]},
+{id:217,ch:"gruss",de:"Tschüss!",pt:"Adeus!",ip:"a-DE-usch",w:[["adeus","a-DE-usch","tschüss"]]},
+{id:218,ch:"gruss",de:"Bis später!",pt:"Até logo!",ip:"a-TÄ LO-gu",w:[["até","a-TÄ","bis"],["logo","LO-gu","nachher"]]},
+{id:219,ch:"gruss",de:"Bis morgen!",pt:"Até amanhã!",ip:"a-TÄ a-ma-NJÃ",w:[["até","a-TÄ","bis"],["amanhã","a-ma-NJÃ","morgen"]]},
+// --- Café & Bar
+{id:301,ch:"bar",de:"Ist dieser Platz frei?",pt:"Este lugar está livre?",ip:"ESCHT lu-GAR schTA LIVR",w:[["este","ESCHT","dieser"],["lugar","lu-GAR","Platz"],["está","schTA","ist"],["livre","LIVR","frei"]]},
+{id:302,ch:"bar",de:"Einen Espresso, bitte.",pt:"Um café, por favor.",ip:"ũ ka-FÄ, pur fa-VOR",w:[["um","ũ","einen"],["café","ka-FÄ","Kaffee (Espresso)"],["por favor","pur fa-VOR","bitte"]]},
+{id:303,ch:"bar",de:"Einen Milchkaffee im Glas, bitte.",pt:"Um galão, por favor.",ip:"ũ ga-LÃU, pur fa-VOR",w:[["um","ũ","einen"],["galão","ga-LÃU","Milchkaffee im Glas"],["por favor","pur fa-VOR","bitte"]]},
+{id:304,ch:"bar",de:"Ein kleines Bier vom Fass, bitte.",pt:"Uma imperial, por favor.",ip:"U-ma ĩ-pe-ri-AL, pur fa-VOR",w:[["uma","U-ma","ein"],["imperial","ĩ-pe-ri-AL","kleines Fassbier"],["por favor","pur fa-VOR","bitte"]]},
+{id:305,ch:"bar",de:"Ein Glas Rotwein, bitte.",pt:"Um copo de vinho tinto, por favor.",ip:"ũ KO-pu de VI-nju TĨ-tu, pur fa-VOR",w:[["um","ũ","ein"],["copo","KO-pu","Glas"],["de","de","von"],["vinho","VI-nju","Wein"],["tinto","TĨ-tu","rot"],["por favor","pur fa-VOR","bitte"]]},
+{id:306,ch:"bar",de:"Noch eins, bitte.",pt:"Mais um, por favor.",ip:"majs ũ, pur fa-VOR",w:[["mais","majs","noch"],["um","ũ","eins"],["por favor","pur fa-VOR","bitte"]]},
+{id:307,ch:"bar",de:"Prost!",pt:"Saúde!",ip:"ssa-UD",w:[["saúde","ssa-UD","Gesundheit"]]},
+{id:308,ch:"bar",de:"Möchtest du etwas trinken?",pt:"Queres beber alguma coisa?",ip:"KÄ-resch be-BER al-GU-ma KOJ-sa",w:[["queres","KÄ-resch","willst du"],["beber","be-BER","trinken"],["alguma","al-GU-ma","irgendeine"],["coisa","KOJ-sa","Sache"]]},
+{id:309,ch:"bar",de:"Die geht auf mich.",pt:"Esta é por minha conta.",ip:"ÄSCH-ta ä pur MI-nja KÕ-ta",w:[["esta","ÄSCH-ta","diese"],["é","ä","ist"],["por","pur","auf"],["minha","MI-nja","meine"],["conta","KÕ-ta","Rechnung"]]},
+{id:310,ch:"bar",de:"Kann ich mit Karte zahlen?",pt:"Posso pagar com cartão?",ip:"PO-ssu pa-GAR kõ kar-TÃU",w:[["posso","PO-ssu","kann ich"],["pagar","pa-GAR","zahlen"],["com","kõ","mit"],["cartão","kar-TÃU","Karte"]]},
+{id:311,ch:"bar",de:"Die Rechnung, bitte.",pt:"A conta, por favor.",ip:"a KÕ-ta, pur fa-VOR",w:[["a","a","die"],["conta","KÕ-ta","Rechnung"],["por favor","pur fa-VOR","bitte"]]},
+{id:312,ch:"bar",de:"Wo ist die Toilette?",pt:"Onde é a casa de banho?",ip:"ÕD ä a KA-sa de BA-nju",w:[["onde","ÕD","wo"],["é","ä","ist"],["a","a","die"],["casa de banho","KA-sa de BA-nju","Toilette, Bad"]]},
+{id:313,ch:"bar",de:"Das war sehr nett.",pt:"Foi muito simpático.",ip:"foj MŨJ-tu sĩ-PA-ti-ku",w:[["foi","foj","war"],["muito","MŨJ-tu","sehr"],["simpático","sĩ-PA-ti-ku","nett"]]},
+// --- Flughafen & Ankommen
+{id:401,ch:"flug",de:"Wo ist das Gate?",pt:"Onde fica a porta de embarque?",ip:"ÕD FI-ka a POR-ta de ĩ-BARK",w:[["onde","ÕD","wo"],["fica","FI-ka","befindet sich"],["porta","POR-ta","Tür"],["de embarque","de ĩ-BARK","zum Einsteigen"]]},
+{id:402,ch:"flug",de:"Um wie viel Uhr ist das Boarding?",pt:"A que horas é o embarque?",ip:"a ke O-rasch ä u ĩ-BARK",w:[["a que horas","a ke O-rasch","um wie viel Uhr"],["é","ä","ist"],["o","u","das"],["embarque","ĩ-BARK","Einsteigen"]]},
+{id:403,ch:"flug",de:"Hat der Flug Verspätung?",pt:"O voo está atrasado?",ip:"u VO-u schTA a-tra-SA-du",w:[["o","u","der"],["voo","VO-u","Flug"],["está","schTA","ist"],["atrasado","a-tra-SA-du","verspätet"]]},
+{id:404,ch:"flug",de:"Wo bekomme ich mein Gepäck?",pt:"Onde é a recolha de bagagem?",ip:"ÕD ä a rre-KO-lja de ba-GA-schãj",w:[["onde","ÕD","wo"],["é","ä","ist"],["recolha","rre-KO-lja","Abholung"],["de","de","von"],["bagagem","ba-GA-schãj","Gepäck"]]},
+{id:405,ch:"flug",de:"Mein Koffer ist nicht angekommen.",pt:"A minha mala não chegou.",ip:"a MI-nja MA-la nãu sche-GO",w:[["a minha","a MI-nja","mein"],["mala","MA-la","Koffer"],["não","nãu","nicht"],["chegou","sche-GO","ist angekommen"]]},
+{id:406,ch:"flug",de:"Wo fährt der Bus ins Zentrum?",pt:"Onde apanho o autocarro para o centro?",ip:"ÕD a-PA-nju u au-tu-KA-rru PA-ra u SẼ-tru",w:[["onde","ÕD","wo"],["apanho","a-PA-nju","nehme ich"],["autocarro","au-tu-KA-rru","Bus"],["para o","PA-ra u","in das"],["centro","SẼ-tru","Zentrum"]]},
+{id:407,ch:"flug",de:"Wo ist die Metro?",pt:"Onde fica o metro?",ip:"ÕD FI-ka u MÄ-tru",w:[["onde","ÕD","wo"],["fica","FI-ka","befindet sich"],["o metro","u MÄ-tru","die U-Bahn"]]},
+{id:408,ch:"flug",de:"Was kostet ein Taxi ins Zentrum?",pt:"Quanto custa um táxi até ao centro?",ip:"KUÃ-tu KUSCH-ta ũ TA-ksi a-TÄ au SẼ-tru",w:[["quanto","KUÃ-tu","wie viel"],["custa","KUSCH-ta","kostet"],["um táxi","ũ TA-ksi","ein Taxi"],["até ao","a-TÄ au","bis zum"],["centro","SẼ-tru","Zentrum"]]},
+{id:409,ch:"flug",de:"Zu dieser Adresse, bitte.",pt:"Para esta morada, por favor.",ip:"PA-ra ÄSCH-ta mu-RA-da, pur fa-VOR",w:[["para","PA-ra","zu"],["esta","ÄSCH-ta","diese"],["morada","mu-RA-da","Adresse"],["por favor","pur fa-VOR","bitte"]]},
+{id:410,ch:"flug",de:"Eine Fahrkarte nach Porto, bitte.",pt:"Um bilhete para o Porto, por favor.",ip:"ũ bi-LJET PA-ra u POR-tu, pur fa-VOR",w:[["um","ũ","eine"],["bilhete","bi-LJET","Fahrkarte"],["para o","PA-ra u","nach"],["Porto","POR-tu","Porto"],["por favor","pur fa-VOR","bitte"]]},
+{id:411,ch:"flug",de:"Ich bin im Urlaub hier.",pt:"Estou cá de férias.",ip:"schTO ka de FÄ-ri-asch",w:[["estou","schTO","ich bin"],["cá","ka","hier"],["de férias","de FÄ-ri-asch","im Urlaub"]]},
+{id:412,ch:"flug",de:"Können Sie mir helfen?",pt:"Pode ajudar-me?",ip:"POD a-schu-DAR-me",w:[["pode","POD","können Sie"],["ajudar-me","a-schu-DAR-me","mir helfen"]]}
+];
+const MAX_TRIES=3;
+const ST={NONE:"Noch zu lernen",LEARNING:"Lernen",LEARNED:"Gelernt"},CY={NONE:"LEARNING",LEARNING:"LEARNED",LEARNED:"NONE"};
+let status={};try{status=JSON.parse(localStorage.getItem(LANG.key+"Status")||"{}")}catch(e){}
+let tlVoice=null,deVoice=null,running=false,curRec=null,actx=null,stopListen=null;
+let chap="basis";try{const c=localStorage.getItem(LANG.key+"Chap");if(CHAPTERS.some(x=>x.id===c))chap=c}catch(e){}
+const shown=new Set();
+const cur=()=>phrases.filter(p=>p.ch===chap);
+const byId=id=>phrases.find(x=>x.id===id);
+// 20261111:1000 GEÄNDERT Funktion findVoice(): zuerst Brasilien-Stimme, sonst Portugal-Stimme mit Warnung
+function findVoice(){const all=speechSynthesis.getVoices();
+const ok=all.filter(LANG.voiceOk),fb=all.filter(LANG.voiceFallback);
+tlVoice=ok.find(x=>/Google/.test(x.name))||ok[0]||fb[0]||null;
+const de=all.filter(x=>/^de/i.test(x.lang));deVoice=de.find(x=>/Google/.test(x.name))||de[0]||null;
+const el=document.getElementById("voice"),exact=tlVoice&&ok.includes(tlVoice);el.className=exact?"ok":"warn";
+el.textContent=(exact?"✓ "+LANG.name+": "+tlVoice.name:tlVoice?"⚠ Nur "+tlVoice.name+" ("+tlVoice.lang+") – "+LANG.voiceWarn:"⚠ Keine portugiesische Stimme – bitte Chrome nutzen")+" | "+(deVoice?"✓ Deutsch: "+deVoice.name:"⚠ Keine deutsche Stimme")}
+speechSynthesis.onvoiceschanged=findVoice;setTimeout(findVoice,500);
+const rate=document.getElementById("rate");rate.oninput=()=>document.getElementById("rv").textContent=rate.value;
+function say(t,lang){return new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang=lang;
+u.rate=lang==="de-DE"?1.0:parseFloat(rate.value);const v=lang==="de-DE"?deVoice:tlVoice;if(v)u.voice=v;
+u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+const de=t=>say(t,"de-DE");
+const tl=t=>say(t,LANG.code);
+function speak(t){speechSynthesis.cancel();tl(t)}
+function speakId(id,wi){const p=byId(id);if(p)speak(wi==null?p.pt:p.w[wi][0])} // 20261111:1000 NEU: kein Text im onclick (Apostrophe)
+const wait=s=>new Promise(r=>setTimeout(r,s*1000));
+function beep(f=880,d=0.25){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.25,actx.currentTime);o.start();o.stop(actx.currentTime+d)}catch(e){}return wait(d+0.15)}
+function panel(h,mic){const p=document.getElementById("panel");p.innerHTML=h;p.className=mic?"mic":""}
+function dbg(t){document.getElementById("dbg").textContent=t}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 20261111:1000 GEÄNDERT Funktion norm()/words()/score(): Wörter vergleichen, Akzente und Satzzeichen egal
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9\s'-]/g," ").trim();
+const words=s=>norm(s).split(/[\s-]+/).filter(Boolean);
+function score(heard,target){const a=words(heard),b=words(target);if(!b.length)return 0;const pool=[...a];let hit=0;
+for(const w of b){const i=pool.indexOf(w);if(i>=0){hit++;pool.splice(i,1)}}return Math.round(hit/b.length*100)}
+// 20261111:1000 GEÄNDERT Funktion rowHTML(): Originalwörter zeigen, rot wenn im anderen Satz nicht vorhanden
+function rowHTML(t,other){const o=words(other);return '<div class="row">'+t.trim().split(/\s+/).filter(Boolean).map(x=>{const n=words(x);
+return '<span class="wd'+(n.every(k=>o.includes(k))?'':' bad')+'">'+esc(x)+'</span>'}).join('')+'</div>'}
+function heardHTML(txt,p){if(!txt)return "";
+return '<div class="cmp"><div class="lbl">Du hast gesagt (rot = passt nicht):</div>'+rowHTML(txt,p.pt)+
+'<div class="lbl">Richtig wäre (rot = fehlte bei dir):</div>'+rowHTML(p.pt,txt)+'</div>'}
+const ERR={"not-allowed":"Das Mikrofon ist blockiert. Bitte links neben der Adresse auf das Symbol tippen, dann Berechtigungen, und das Mikrofon erlauben.",
+"service-not-allowed":"Die Spracherkennung ist blockiert. Bitte die Seite in Chrome öffnen und das Mikrofon erlauben.",
+"audio-capture":"Es wurde kein Mikrofon gefunden.","network":"Die Spracherkennung braucht eine Internetverbindung.",
+"language-not-supported":"Die Spracherkennung kann kein europäisches Portugiesisch. Bitte Chrome nutzen."}; // 20261111:1000 NEU language-not-supported
+// Funktion listen(): festes Sprechfenster, Neustart bei vorzeitigem Ende, 1,5 s Stille nach Sprache -> fertig (wie Chinesisch)
+function listen(p){return new Promise(res=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){res({txt:"",best:-1,err:"nosr"});return}
+const winS=Math.max(3,parseInt(document.getElementById("win").value)||7),t0=Date.now();
+let finals="",interim="",finished=false,fatal=null,silenceT=null,starts=0;
+const bar=document.getElementById("bar"),fill=bar.firstElementChild;bar.style.display="block";
+const tick=setInterval(()=>{fill.style.width=Math.min(100,(Date.now()-t0)/(winS*10))+"%"},100);
+const endT=setTimeout(()=>finish(),winS*1000);
+function finish(){if(finished)return;finished=true;clearInterval(tick);clearTimeout(endT);clearTimeout(silenceT);
+bar.style.display="none";fill.style.width="0%";stopListen=null;try{curRec&&curRec.abort()}catch(e){}
+const txt=(finals+" "+interim).replace(/\s+/g," ").trim();res({txt,best:txt?score(txt,p.pt):0,err:fatal})} // 20261111:1000 Leerzeichen zwischen Teilergebnissen
+stopListen=finish;
+function start(){if(finished)return;starts++;const r=new SR();curRec=r;r.lang=LANG.code;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+r.onresult=e=>{interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finals+=" "+t;else interim+=t}
+dbg("Höre: "+(finals+" "+interim).trim());clearTimeout(silenceT);silenceT=setTimeout(()=>finish(),1500)};
+r.onerror=e=>{dbg("Erkennung: "+e.error+" (Start "+starts+")");if(ERR[e.error]){fatal=e.error;finish()}};
+r.onend=()=>{if(finished)return;if(finals.trim()||interim){finish();return}
+if(Date.now()-t0<winS*1000-500)setTimeout(start,200);else finish()};
+try{r.start()}catch(e){dbg("Start-Fehler: "+e.message);setTimeout(start,300)}}
+start()})}
+async function record(id){const p=byId(id);const out=document.getElementById("r"+id);out.textContent="🎙 Sprich jetzt…";
+await beep();await wait(0.3);const {txt,best,err}=await listen(p);await beep(440,0.15);
+out.innerHTML=best<0?"Spracherkennung nur in Chrome.":err?ERR[err]:"Treffer: <b>"+best+"%</b> "+(best===100?"👑":best>=70?"❤️":"🔁")+(txt?heardHTML(txt,p):" – nichts gehört")}
+// 20261111:1000 GEÄNDERT Funktion micTest(): Testsatz kommt von der portugiesischen Stimme, nicht von der deutschen
+async function micTest(){const t=LANG.testPhrase;panel("🎤 Sag nach dem Ton: <b>"+t.pt+"</b> ("+t.ip+")",true);
+await de("Sag nach dem Ton:");await tl(t.pt);
+await beep();await wait(0.3);const r=await listen(t);await beep(440,0.15);
+if(r.best<0){panel("Spracherkennung nur in Chrome.");return}
+if(r.err){panel("⚠ "+ERR[r.err]);await de(ERR[r.err]);return}
+panel(r.txt?"✅ Mikrofon funktioniert."+heardHTML(r.txt,t):"🔇 Nichts gehört – Mikrofon prüfen.");await de(r.txt?"Das Mikrofon funktioniert.":"Ich habe nichts gehört.")}
+async function toggleGuide(){const b=document.getElementById("guide");
+if(running){running=false;speechSynthesis.cancel();if(stopListen)stopListen();b.textContent="▶ Kapitel geführt üben";b.className="";panel("Gestoppt.");return}
+running=true;b.textContent="■ Stopp";b.className="run";
+const P=()=>Math.max(2,parseInt(document.getElementById("pause").value)||10),
+P2=()=>Math.max(1,parseInt(document.getElementById("pause2").value)||4),T=()=>parseInt(document.getElementById("thr").value)||70;
+const list=cur(),chName=CHAPTERS.find(c=>c.id===chap).name;
+await de("Kapitel "+chName+". "+list.length+" Sätze.");
+if(running)await de("Wir beginnen. Ich sage dir zuerst den deutschen Satz. Überleg kurz, dann kommt der portugiesische Satz. Nach dem hohen Ton sprichst du nach. Der tiefe Ton heißt: fertig.");
+for(let i=0;i<list.length&&running;i++){const p=list[i];mark(p.id);
+panel("Satz "+(i+1)+": 🇩🇪 "+esc(p.de));await de("Satz "+(i+1)+". "+p.de);if(!running)break;
+panel("🇩🇪 "+esc(p.de)+"<br>⏳ Überleg mal… ("+P()+" s)");await wait(P());if(!running)break;
+reveal(p.id,true);
+await de("Auf Portugiesisch:");await playTl(p,true);if(!running)break;
+await de("Gleich bist du dran.");panel("⏳ Gleich bist du dran… ("+P()+" s)");await wait(P());if(!running)break;
+let ok=false;
+for(let t=1;t<=MAX_TRIES&&running;t++){
+await de(t===1?"Sprich jetzt, nach dem Ton.":"Versuch "+t+". Sprich nach dem Ton.");if(!running)break;
+panel("🎙 SPRICH JETZT: <b>"+esc(p.pt)+"</b> ("+esc(p.ip)+") – Versuch "+t+"/"+MAX_TRIES,true);
+await beep();await wait(0.3);const {txt,best,err}=await listen(p);await beep(440,0.15);if(!running)break;
+if(best<0){panel("Spracherkennung nur in Chrome verfügbar.");await de("Die Spracherkennung funktioniert nur in Chrome.");running=false;break}
+if(err){panel("⚠ "+ERR[err]);await de(ERR[err]);running=false;break}
+if(best>=T()){panel("✅ "+best+"% "+(best===100?"👑":"❤️")+heardHTML(txt,p));
+await de(best===100?"Perfekt! Hundert Prozent.":"Gut gemacht! "+best+" Prozent.");ok=true;break}
+if(!txt){panel("🔇 Nichts gehört.");await de("Ich habe nichts gehört.")}
+else{panel("🔁 "+best+"%"+heardHTML(txt,p));await de("Noch nicht ganz. "+best+" Prozent.")}
+if(!running)break;
+if(t<MAX_TRIES){await de("Hör noch einmal zu.");await playTl(p,false);if(!running)break;
+panel("⏳ Kurze Pause… ("+P2()+" s)");await wait(P2())}
+else await de("Wir gehen weiter. Diesen Satz üben wir später nochmal.")}
+if(ok&&running){status[p.id]=status[p.id]==="LEARNED"?"LEARNED":"LEARNING";save()}
+if(running){panel("➡ Nächster Satz…");await wait(2)}}
+if(running)await de("Super, die Übung ist beendet.");
+const wasRun=running;running=false;b.textContent="▶ Kapitel geführt üben";b.className="";mark(null);if(wasRun)panel("Fertig! 🎉")}
+async function playTl(p,wordByWord){panel(LANG.flag+" <b>"+esc(p.pt)+"</b><br>"+esc(p.ip));await tl(p.pt);
+if(wordByWord&&p.w.length>1){await wait(0.6);if(running)await de("Wort für Wort:"); // 20261111:1000 bei Ein-Wort-Sätzen keine Wort-für-Wort-Runde
+for(const x of p.w){if(!running)return;panel(LANG.flag+" <b>"+esc(x[0])+"</b> "+esc(x[1])+" = "+esc(x[2]));await tl(x[0]);await de(x[2]);await wait(0.5)}
+if(running){await de("Noch einmal der ganze Satz:");panel(LANG.flag+" <b>"+esc(p.pt)+"</b><br>"+esc(p.ip));await tl(p.pt)}}
+else if(wordByWord&&running){await wait(0.4);await de(p.w[0][2])}}
+function mark(id){document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.dataset.id==id));const a=document.querySelector(".card.active");if(a)a.scrollIntoView({behavior:"smooth",block:"center"})}
+function save(){try{localStorage.setItem(LANG.key+"Status",JSON.stringify(status))}catch(e){}render()}
+function cycle(id){status[id]=CY[status[id]||"NONE"];save()}
+function renderTabs(){document.getElementById("tabs").innerHTML=CHAPTERS.map(c=>{const ps=phrases.filter(p=>p.ch===c.id),ok=ps.filter(p=>status[p.id]==="LEARNED").length;
+return `<button class="${c.id===chap?"on":""}" onclick="setChapter('${c.id}')">${c.name}<small>${ok}/${ps.length} gelernt</small></button>`}).join("");
+document.getElementById("chinfo").textContent=CHAPTERS.find(c=>c.id===chap).info}
+function setChapter(id){if(running)return;chap=id;try{localStorage.setItem(LANG.key+"Chap",id)}catch(e){}render();window.scrollTo({top:0})}
+function reveal(id,force){const open=force??!shown.has(id);open?shown.add(id):shown.delete(id);
+const c=document.querySelector('.card[data-id="'+id+'"]');if(!c)return;c.querySelector(".more").hidden=!open;c.querySelector(".hint").textContent=open?"zudecken":"antippen zum Aufdecken"}
+function render(){renderTabs();document.getElementById("list").innerHTML=cur().map((p,i)=>{const s=status[p.id]||"NONE",open=shown.has(p.id);return `
+<div class="card ${s}" data-id="${p.id}"><div class="q" onclick="reveal(${p.id})"><span>${i+1}. ${esc(p.de)}</span><span class="hint">${open?"zudecken":"antippen zum Aufdecken"}</span></div>
+<div class="more"${open?"":" hidden"}>
+<div class="tl" onclick="speakId(${p.id})">${esc(p.pt)}</div><div class="ip">${esc(p.ip)}</div>
+<div class="words">${p.w.map((x,k)=>`<div class="w" onclick="speakId(${p.id},${k})"><div class="c">${esc(x[0])}</div><div class="p">${esc(x[1])}</div><div class="g">${esc(x[2])}</div></div>`).join("")}</div>
+<button onclick="speakId(${p.id})">🔊 Anhören</button><button class="rec" onclick="record(${p.id})">🎙 Nachsprechen</button>
+<button class="st" onclick="cycle(${p.id})">${ST[s]}</button><div class="res" id="r${p.id}"></div></div></div>`}).join("")}
+render();
+</script><script src="../js/sprecherin.js"></script></body></html>

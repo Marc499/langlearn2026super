@@ -54,6 +54,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .cue .pt{font-size:18px;color:var(--pt);line-height:1.35}
 .cue .de{font-size:15px;color:var(--de);line-height:1.35;margin-top:3px}
 .unsure{color:var(--warn);font-size:12px;margin-left:6px}
+.ptnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}.ptnav a{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;color:#cbd5e1;text-decoration:none;font-size:14px}.ptnav a.on{background:#14532d;border-color:#4ade80;color:#fff}/* 20261208 Umschalter */
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .top{position:relative;padding-right:88px}.sprecherin{position:absolute;top:0;right:0;width:76px;height:76px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.45)}/* 20261130 Bild oben rechts */
 @keyframes sprPuls{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 14px rgba(74,222,128,0)}}.sprecherin{cursor:pointer}.sprecherin.spricht{animation:sprPuls 1s ease-out infinite}/* 20261130 Begrüßung beim Antippen */
@@ -63,6 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <a class="back" href="../">← Alle Sprachen</a>
   <img class="sprecherin" data-lang="pt-PT" data-say="Que bom que queres aprender a minha língua!" src="../img/sprecherin-portugiesisch-video.jpg" alt="Lächelnde Frau aus Portugal">
   <h1>🇵🇹 Portugiesisch mit Video</h1>
+  <nav class="ptnav"><a href="grundlagen.html">💬 Grundlagen &amp; Begegnungen</a><a class="on">🎬 Mit Video</a></nav>
   <select id="pick" aria-label="Video wählen"></select>
 </div>
 
