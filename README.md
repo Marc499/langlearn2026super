@@ -16,6 +16,7 @@ Sprachtrainer als eigene Unterordner, jeweils eine einzelne `index.html` mit gef
 | `spanisch-argentinien/` | Spanisch (Argentinien, es-AR), Tango-Unterricht: Abrazo, Base, Ocho, Molinete, Gancho, Corte … mit Hinweisen „typisch argentinisch“ | fertig |
 | `portugiesisch-video/` | Portugiesisch (Portugal, pt-PT): `index.html` = YouTube-Video mit Satzliste PT + Deutsch; `grundlagen.html` = Trainer mit Grundlagen, Begrüßen & Kennenlernen, Café & Bar, Flughafen. Beide im selben Ordner, damit eine Cloudflare-Access-Anwendung reicht | fertig |
 | `ukrainisch/` | Ukrainisch (uk-UA): Begrüßen, Hund, ins Gespräch kommen (Begegnungen beim Spazierengehen). Cloudflare: eigene Access-Anwendung `/ukrainisch` nötig | fertig |
+| `weitergeben/` | Lerndateien zum Herunterladen und Weiterschicken: je Thema EINE eigenständige HTML-Datei (Vorlage `vorlage.html`, nur Block INHALT tauschen), Lernstand sichern/laden als .json, Spendenhinweis (Objekt SPENDE) | Vorlage |
 | `thai/` | Thai-Lern-App: Übersetzen, Wortliste, Lernkarten, Audio-Lernen, Aussprache prüfen | fertig |
 
 Neue Sprache: `portugiesisch-brasilien/index.html` kopieren und dort nur das Objekt `LANG`,

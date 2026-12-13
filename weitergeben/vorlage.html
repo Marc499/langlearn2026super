@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- weitergeben/vorlage.html | 20261213 NEU: Lerndatei zum Weitergeben. EINE Datei, keine fremden Dateien, läuft auch heruntergeladen.
+     Für ein neues Thema: Datei kopieren und nur den Block "INHALT" austauschen (THEMA, SRC, TGT, TXT, CHAPTERS, phrases, SPENDE).
+     Lernstand liegt im Browser; Knöpfe "Lernstand sichern / laden" schreiben bzw. lesen eine kleine .json-Datei. -->
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernen</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--line:#334155;--fg:#e2e8f0;--dim:#94a3b8;--tl:#fde68a;--ip:#38bdf8}
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:18px 16px 100px}
+.wrap{max-width:720px;margin:auto}
+h1{margin:0 0 2px;color:#f8fafc;font-size:25px}.sub{color:var(--dim);font-size:14px;margin:0 0 10px}
+#voice{font-size:13px;margin-bottom:10px}.ok{color:#4ade80}.warn{color:#fbbf24}
+.card{background:var(--panel);border-radius:12px;padding:14px;margin:10px 0;border-left:6px solid #64748b}
+.card.LEARNING{border-color:#f59e0b}.card.LEARNED{border-color:#22c55e}.card.active{outline:3px solid #38bdf8}
+.q{font-size:20px;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.q .hint{font-size:12px;color:#64748b;white-space:nowrap}
+.more{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.tl{font-size:28px;margin:4px 0;cursor:pointer;color:var(--tl)}.ip{font-size:17px;color:var(--ip)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.w{background:var(--bg);border-radius:8px;padding:6px 10px;text-align:center;cursor:pointer}
+.w .c{font-size:19px}.w .p{font-size:13px;color:var(--ip)}.w .g{font-size:12px;color:#cbd5e1}
+button{background:#0369a1;color:#fff;border:0;border-radius:8px;padding:9px 12px;margin:4px 4px 0 0;cursor:pointer;font-size:15px}
+button.rec{background:#b91c1c}button.st{background:#475569}
+#guide{background:#16a34a;font-size:18px;padding:12px 16px}#guide.run{background:#b91c1c}
+#panel{background:var(--panel);border-radius:12px;padding:14px;margin:12px 0;font-size:18px;min-height:28px}#panel.mic{background:#7f1d1d}
+#bar{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden;display:none}#bar div{height:100%;background:#f87171;width:0}
+#dbg{font-size:12px;color:#64748b;margin-top:6px}
+.res{margin-top:8px;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:4px}.lbl{font-size:12px;color:var(--dim);margin-top:6px}
+.wd{font-size:19px;padding:2px 6px;border-radius:6px;background:var(--bg)}.wd.bad{background:#7f1d1d;color:#fecaca}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+#tabs button{background:var(--panel);border:1px solid var(--line);color:#cbd5e1;margin:0;display:flex;flex-direction:column;align-items:flex-start}
+#tabs button small{font-size:11px;color:#64748b}#tabs button.on{background:#14532d;border-color:#4ade80;color:#fff}
+#chinfo{font-size:13px;color:var(--dim);margin:4px 0 0}
+label{display:inline-block;margin:2px 14px 2px 0;font-size:14px}
+details{font-size:13px;color:var(--dim);margin:8px 0}
+.box{background:var(--panel);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;line-height:1.45}
+.box h3{margin:0 0 6px;font-size:16px;color:#f8fafc}
+.spende{border:1px solid #a16207;background:#422006}.spende a{color:#fde68a}
+#filehint{display:none;background:#422006;border:1px solid #a16207;border-radius:10px;padding:10px;font-size:14px;margin-bottom:10px}
+#stopbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.95);border-top:1px solid var(--line);text-align:center}
+#stopbar button{background:#b91c1c;font-size:20px;padding:12px 40px;margin:0}
+</style></head><body><div class="wrap">
+<div id="filehint"></div>
+<h1 id="title"></h1><p class="sub" id="subtitle"></p>
+<div id="voice"></div>
+<label><span id="tTempo"></span> <input type="range" id="rate" min="0.4" max="1.2" step="0.1" value="0.8"> <span id="rv">0.8</span></label>
+<label><span id="tPause"></span> <input type="number" id="pause" min="1" max="30" value="6" style="width:50px"></label>
+<div id="tabs"></div><div id="chinfo"></div>
+<div><button id="guide" onclick="toggleGuide(false)"></button> <button class="st" id="listenOnly" onclick="toggleGuide(true)"></button> <button class="st" id="mictest" onclick="micTest()"></button></div>
+<div id="panel"></div><div id="bar"><div></div></div><div id="dbg"></div>
+<div id="list"></div>
+<div class="box"><h3 id="tSaveH"></h3><p id="tSaveP" style="margin:0 0 6px"></p>
+<button onclick="exportState()" id="bExport"></button> <button class="st" onclick="document.getElementById('imp').click()" id="bImport"></button>
+<input type="file" id="imp" accept=".json,application/json" hidden onchange="importState(this.files[0])"><div id="saveMsg" style="margin-top:6px"></div></div>
+<div class="box spende" id="spende"></div>
+<p style="font-size:12px;color:#64748b" id="foot"></p>
+</div>
+<div id="stopbar" hidden><button onclick="stopAll()" id="bStop"></button></div>
+<script>
+// ===================== INHALT – nur diesen Block je Thema austauschen =====================
+const THEMA={
+key:"vorlage-fisch",                       // eindeutig je Datei (Lernstand)
+title:"🐟 Am Fischstand",
+subtitle:"Deutsch → Englisch · Verkaufen am Kiosk",
+version:"2026-12-13"
+};
+// Ausgangssprache (Muttersprache des Lernenden) und Zielsprache
+const SRC={code:"de-DE",name:"Deutsch"};
+const TGT={code:"en-GB",name:"Englisch",flag:"🇬🇧",voiceOk:v=>/en[-_]GB/i.test(v.lang),voiceFallback:v=>/^en/i.test(v.lang)};
+// Texte der Oberfläche und Ansagen – in der Muttersprache des Lernenden
+const TXT={
+tempo:"Tempo:",pause:"Denkpause (s):",guide:"▶ Kapitel üben",listenOnly:"🎧 Nur anhören",mictest:"🎤 Mikrofon testen",stop:"■ Stopp",
+start:"Wähle ein Kapitel und drücke „Kapitel üben“. Alle Ansagen kommen gesprochen.",
+reveal:"antippen",hide:"zudecken",listen:"🔊 Anhören",record:"🎙 Nachsprechen",
+st:{NONE:"Noch zu lernen",LEARNING:"Lernen",LEARNED:"Gelernt"},learned:"gelernt",
+chapter:"Kapitel",sentences:"Sätze",sentence:"Satz",think:"Überleg mal…",inTarget:"Auf Englisch:",wordByWord:"Wort für Wort:",again:"Noch einmal der ganze Satz:",
+yourTurn:"Sprich jetzt, nach dem Ton.",perfect:"Perfekt!",good:"Gut gemacht!",notYet:"Noch nicht ganz.",nothing:"Ich habe nichts gehört.",
+next:"Weiter.",done:"Super, das Kapitel ist geschafft.",stopped:"Gestoppt.",
+intro:"Ich sage dir zuerst den Satz auf Deutsch. Überleg kurz, dann kommt er auf Englisch. Nach dem hohen Ton sprichst du nach.",
+said:"Du hast gesagt (rot = passt nicht):",right:"Richtig wäre (rot = fehlte):",hit:"Treffer",
+micOk:"Das Mikrofon funktioniert.",micSay:"Sag nach dem Ton:",onlyChrome:"Spracherkennung geht nur in Chrome (mit Internet).",
+noVoice:"Keine passende Stimme gefunden – bitte Chrome nutzen.",
+saveH:"💾 Lernstand",saveP:"Der Lernstand bleibt in diesem Browser. Zur Sicherheit oder für ein anderes Gerät: sichern und später wieder laden.",
+export:"💾 Lernstand sichern",import:"📂 Lernstand laden",saved:"Gesichert als Datei: ",loaded:"Lernstand geladen ✓",badFile:"Diese Datei passt nicht zu diesem Thema.",
+filehint:"Tipp: Diese Datei am besten in <b>Chrome</b> öffnen. Auf dem Handy: Datei in „Downloads“ antippen → „Öffnen mit Chrome“. Für das Nachsprechen braucht es Internet.",
+foot:"Lerndatei · Stand "
+};
+const CHAPTERS=[
+{id:"gruss",name:"Begrüßen",info:"Kunden freundlich empfangen."},
+{id:"verkauf",name:"Verkaufen",info:"Fisch anbieten, Gewicht und Preis."},
+{id:"kasse",name:"Bezahlen",info:"Kasse, Karte, Verabschieden."}
+];
+// Felder: id (fest) · ch Kapitel · q Ausgangssprache · a Zielsprache · ip Aussprachehilfe · w Wörter [Wort, Aussprache, Bedeutung]
+const phrases=[
+{id:101,ch:"gruss",q:"Guten Morgen! Was darf es sein?",a:"Good morning! What can I get you?",ip:"gud MOR-ning! wot kän ai get ju",w:[["good morning","gud MOR-ning","guten Morgen"],["what","wot","was"],["can I get you","kän ai get ju","kann ich Ihnen bringen"]]},
+{id:102,ch:"gruss",q:"Der Fisch ist heute ganz frisch.",a:"The fish is very fresh today.",ip:"de fisch is WE-ri fresch tu-DEJ",w:[["the fish","de fisch","der Fisch"],["is","is","ist"],["very","WE-ri","sehr"],["fresh","fresch","frisch"],["today","tu-DEJ","heute"]]},
+{id:201,ch:"verkauf",q:"Möchten Sie Lachs oder Hering?",a:"Would you like salmon or herring?",ip:"wud ju laik SÄ-men or HE-ring",w:[["would you like","wud ju laik","möchten Sie"],["salmon","SÄ-men","Lachs"],["or","or","oder"],["herring","HE-ring","Hering"]]},
+{id:202,ch:"verkauf",q:"Wie viel möchten Sie?",a:"How much would you like?",ip:"hau matsch wud ju laik",w:[["how much","hau matsch","wie viel"],["would you like","wud ju laik","möchten Sie"]]},
+{id:203,ch:"verkauf",q:"Ein Fischbrötchen kostet vier Euro.",a:"A fish roll is four euros.",ip:"e fisch rol is for JU-ros",w:[["a fish roll","e fisch rol","ein Fischbrötchen"],["is","is","ist / kostet"],["four","for","vier"],["euros","JU-ros","Euro"]]},
+{id:301,ch:"kasse",q:"Zahlen Sie bar oder mit Karte?",a:"Cash or card?",ip:"käsch or kard",w:[["cash","käsch","bar"],["or","or","oder"],["card","kard","Karte"]]},
+{id:302,ch:"kasse",q:"Danke schön, schönen Tag noch!",a:"Thank you, have a nice day!",ip:"Tänk ju, häw e nais dej",w:[["thank you","Tänk ju","danke"],["have a nice day","häw e nais dej","schönen Tag noch"]]}
+];
+// Spende: link leer lassen, solange es noch keinen gibt (dann nur der Text)
+const SPENDE={
+title:"💛 Gefällt dir die Datei?",
+text:"Sie ist kostenlos. Wer Danke sagen möchte, kann gern eine kleine Spende geben.",
+link:"",linkText:"Jetzt spenden"
+};
+// ===================== ENDE INHALT =====================
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.title=THEMA.title.replace(/^\W+/,"");$("title").textContent=THEMA.title;$("subtitle").textContent=THEMA.subtitle;
+$("tTempo").textContent=TXT.tempo;$("tPause").textContent=TXT.pause;$("guide").textContent=TXT.guide;$("listenOnly").textContent=TXT.listenOnly;
+$("mictest").textContent=TXT.mictest;$("bStop").textContent=TXT.stop;$("panel").textContent=TXT.start;
+$("tSaveH").textContent=TXT.saveH;$("tSaveP").textContent=TXT.saveP;$("bExport").textContent=TXT.export;$("bImport").textContent=TXT.import;
+$("foot").textContent=TXT.foot+THEMA.version;
+$("spende").innerHTML="<h3>"+esc(SPENDE.title)+"</h3>"+esc(SPENDE.text)+(SPENDE.link?' <a href="'+esc(SPENDE.link)+'" target="_blank" rel="noopener">'+esc(SPENDE.linkText)+"</a>":"");
+if(location.protocol==="file:"||location.protocol==="content:"){const h=$("filehint");h.innerHTML=TXT.filehint;h.style.display="block"}
+
+// ---------- Speicher ----------
+const KEY="lern:"+THEMA.key+":";
+const ls={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+let status=ls.get("status",{});
+let chap=ls.get("chap",CHAPTERS[0].id);if(!CHAPTERS.some(c=>c.id===chap))chap=CHAPTERS[0].id;
+function exportState(){const data={thema:THEMA.key,version:THEMA.version,saved:new Date().toISOString(),status,chap};
+const name="lernstand-"+THEMA.key+"-"+new Date().toISOString().slice(0,10)+".json";
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download=name;
+document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$("saveMsg").textContent=TXT.saved+name}
+function importState(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
+if(d.thema!==THEMA.key)throw 0;status=d.status||{};ls.set("status",status);if(d.chap)chap=d.chap;render();$("saveMsg").textContent=TXT.loaded}
+catch(e){$("saveMsg").textContent=TXT.badFile}$("imp").value=""};r.readAsText(f)}
+
+// ---------- Stimmen ----------
+let tVoice=null,sVoice=null,running=false,curRec=null,stopListen=null,actx=null,runToken=0;
+const base=c=>c.split("-")[0];
+function findVoice(){const all=speechSynthesis.getVoices();const ok=all.filter(TGT.voiceOk),fb=all.filter(TGT.voiceFallback);
+tVoice=ok.find(v=>/Google/.test(v.name))||ok[0]||fb[0]||null;
+const sv=all.filter(v=>base(v.lang)===base(SRC.code));sVoice=sv.find(v=>/Google/.test(v.name))||sv[0]||null;
+const el=$("voice");el.className=tVoice&&sVoice?"ok":"warn";
+el.textContent=(tVoice?"✓ "+TGT.name+": "+tVoice.name:"⚠ "+TGT.name+": "+TXT.noVoice)+" | "+(sVoice?"✓ "+SRC.name:"⚠ "+SRC.name+": "+TXT.noVoice)}
+speechSynthesis.onvoiceschanged=findVoice;setTimeout(findVoice,500);
+const rate=$("rate");rate.oninput=()=>$("rv").textContent=rate.value;
+function say(t,src){return new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang=src?SRC.code:TGT.code;u.rate=src?1:parseFloat(rate.value);
+const v=src?sVoice:tVoice;if(v)u.voice=v;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+const sv=t=>say(t,true),tv=t=>say(t,false);
+const byId=id=>phrases.find(p=>p.id===id);
+function speakId(id,wi){const p=byId(id);if(!p)return;speechSynthesis.cancel();tv(wi==null?p.a:p.w[wi][0])}
+const wait=s=>new Promise(r=>setTimeout(r,s*1000));
+function beep(f=880,d=.25){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);o.start();o.stop(actx.currentTime+d)}catch(e){}return wait(d+.15)}
+function panel(h,mic){$("panel").innerHTML=h;$("panel").className=mic?"mic":""}
+function dbg(t){$("dbg").textContent=t}
+
+// ---------- Vergleich ----------
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\p{L}\p{N}\s'-]/gu," ").trim();
+const words=s=>norm(s).split(/[\s-]+/).filter(Boolean);
+function score(h,t){const a=words(h),b=words(t);if(!b.length)return 0;const pool=[...a];let hit=0;for(const w of b){const i=pool.indexOf(w);if(i>=0){hit++;pool.splice(i,1)}}return Math.round(hit/b.length*100)}
+function rowHTML(t,o){const ow=words(o);return '<div class="row">'+t.trim().split(/\s+/).map(x=>'<span class="wd'+(words(x).every(k=>ow.includes(k))?'':' bad')+'">'+esc(x)+'</span>').join('')+'</div>'}
+const heardHTML=(txt,p)=>txt?'<div class="lbl">'+TXT.said+'</div>'+rowHTML(txt,p.a)+'<div class="lbl">'+TXT.right+'</div>'+rowHTML(p.a,txt):"";
+
+// ---------- Zuhören ----------
+function listen(p,winS=7){return new Promise(res=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){res({txt:"",best:-1});return}
+const t0=Date.now();let finals="",interim="",finished=false,silenceT=null,fatal=false;
+const bar=$("bar"),fill=bar.firstElementChild;bar.style.display="block";
+const tick=setInterval(()=>fill.style.width=Math.min(100,(Date.now()-t0)/(winS*10))+"%",100);const endT=setTimeout(()=>finish(),winS*1000);
+function finish(){if(finished)return;finished=true;clearInterval(tick);clearTimeout(endT);clearTimeout(silenceT);bar.style.display="none";stopListen=null;
+try{curRec&&curRec.abort()}catch(e){}const txt=(finals+" "+interim).replace(/\s+/g," ").trim();res({txt,best:fatal?-1:txt?score(txt,p.a):0})}
+stopListen=finish;
+function start(){if(finished)return;const r=new SR();curRec=r;r.lang=TGT.code;r.continuous=true;r.interimResults=true;
+r.onresult=e=>{interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finals+=" "+t;else interim+=t}
+dbg("… "+(finals+" "+interim).trim());clearTimeout(silenceT);silenceT=setTimeout(finish,1500)};
+r.onerror=e=>{dbg(e.error);if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){fatal=true;finish()}};
+r.onend=()=>{if(finished)return;if(finals.trim()||interim){finish();return}if(Date.now()-t0<winS*1000-500)setTimeout(start,200);else finish()};
+try{r.start()}catch(e){setTimeout(start,300)}}
+start()})}
+async function record(id){const p=byId(id),out=$("r"+id);out.textContent="🎙 …";await beep();await wait(.3);const {txt,best}=await listen(p);await beep(440,.15);
+out.innerHTML=best<0?TXT.onlyChrome:TXT.hit+": <b>"+best+"%</b> "+(best===100?"👑":best>=70?"❤️":"🔁")+heardHTML(txt,p)}
+async function micTest(){const p=phrases[0];panel("🎤 "+TXT.micSay+" <b>"+esc(p.a)+"</b>",true);await sv(TXT.micSay);await tv(p.a);await beep();await wait(.3);
+const r=await listen(p);await beep(440,.15);panel(r.best<0?TXT.onlyChrome:r.txt?"✅ "+TXT.micOk+heardHTML(r.txt,p):"🔇 "+TXT.nothing)}
+
+// ---------- Geführt ----------
+function stopAll(){if(running)toggleGuide()}
+async function toggleGuide(only){const b=$("guide");
+if(running){running=false;runToken++;speechSynthesis.cancel();if(stopListen)stopListen();b.textContent=TXT.guide;b.className="";$("stopbar").hidden=true;panel(TXT.stopped);mark(null);return}
+running=true;const my=++runToken,alive=()=>running&&runToken===my;b.textContent=TXT.stop;b.className="run";$("stopbar").hidden=false;
+const P=()=>Math.max(1,parseInt($("pause").value)||6),list=phrases.filter(p=>p.ch===chap),cn=CHAPTERS.find(c=>c.id===chap).name;
+await sv(TXT.chapter+" "+cn+". "+list.length+" "+TXT.sentences+".");if(alive()&&!only)await sv(TXT.intro);
+for(let i=0;i<list.length&&alive();i++){const p=list[i];mark(p.id);
+panel(TXT.sentence+" "+(i+1)+": "+esc(p.q));await sv(p.q);if(!alive())break;
+panel(esc(p.q)+"<br>⏳ "+TXT.think);await wait(P());if(!alive())break;reveal(p.id,true);
+await sv(TXT.inTarget);await playT(p,alive);if(!alive())break;
+if(only){await wait(2);continue}
+let ok=false;for(let t=1;t<=3&&alive()&&!ok;t++){await sv(TXT.yourTurn);if(!alive())break;
+panel("🎙 <b>"+esc(p.a)+"</b> ("+esc(p.ip)+") – "+t+"/3",true);await beep();await wait(.3);const {txt,best}=await listen(p);await beep(440,.15);if(!alive())break;
+if(best<0){panel(TXT.onlyChrome);await sv(TXT.onlyChrome);break}
+if(best>=70){panel("✅ "+best+"%"+heardHTML(txt,p));await sv((best===100?TXT.perfect:TXT.good)+" "+best+" %");ok=true}
+else{panel("🔁 "+best+"%"+heardHTML(txt,p));await sv(txt?TXT.notYet+" "+best+" %":TXT.nothing);if(t<3&&alive()){await tv(p.a);await wait(2)}}}
+if(ok){status[p.id]=status[p.id]==="LEARNED"?"LEARNED":"LEARNING";ls.set("status",status);renderTabs()}
+if(alive()){panel("➡ "+TXT.next);await wait(1.5)}}
+if(alive()){await sv(TXT.done);panel("🎉 "+TXT.done)}
+if(runToken===my){running=false;b.textContent=TXT.guide;b.className="";$("stopbar").hidden=true;mark(null);render()}}
+async function playT(p,alive){panel(TGT.flag+" <b>"+esc(p.a)+"</b><br>"+esc(p.ip));await tv(p.a);
+if(p.w.length>1){await wait(.5);if(alive())await sv(TXT.wordByWord);
+for(const x of p.w){if(!alive())return;panel(TGT.flag+" <b>"+esc(x[0])+"</b> "+esc(x[1])+" = "+esc(x[2]));await tv(x[0]);await sv(x[2]);await wait(.4)}
+if(alive()){await sv(TXT.again);panel(TGT.flag+" <b>"+esc(p.a)+"</b><br>"+esc(p.ip));await tv(p.a)}}}
+
+// ---------- Anzeige ----------
+const shown=new Set();
+function mark(id){document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.dataset.id==id));const a=document.querySelector(".card.active");if(a)a.scrollIntoView({behavior:"smooth",block:"center"})}
+function reveal(id,force){const open=force??!shown.has(id);open?shown.add(id):shown.delete(id);const c=document.querySelector('.card[data-id="'+id+'"]');if(!c)return;
+c.querySelector(".more").hidden=!open;c.querySelector(".hint").textContent=open?TXT.hide:TXT.reveal}
+const CY={NONE:"LEARNING",LEARNING:"LEARNED",LEARNED:"NONE"};
+function cycle(id){status[id]=CY[status[id]||"NONE"];ls.set("status",status);render()}
+function setChapter(id){if(running)return;chap=id;ls.set("chap",id);render();scrollTo({top:0})}
+function renderTabs(){$("tabs").innerHTML=CHAPTERS.map(c=>{const ps=phrases.filter(p=>p.ch===c.id),ok=ps.filter(p=>status[p.id]==="LEARNED").length;
+return `<button class="${c.id===chap?"on":""}" onclick="setChapter('${c.id}')">${esc(c.name)}<small>${ok}/${ps.length} ${TXT.learned}</small></button>`}).join("");
+$("chinfo").textContent=CHAPTERS.find(c=>c.id===chap).info}
+function render(){renderTabs();$("list").innerHTML=phrases.filter(p=>p.ch===chap).map((p,i)=>{const s=status[p.id]||"NONE",open=shown.has(p.id);return `
+<div class="card ${s}" data-id="${p.id}"><div class="q" onclick="reveal(${p.id})"><span>${i+1}. ${esc(p.q)}</span><span class="hint">${open?TXT.hide:TXT.reveal}</span></div>
+<div class="more"${open?"":" hidden"}><div class="tl" onclick="speakId(${p.id})">${esc(p.a)}</div><div class="ip">${esc(p.ip)}</div>
+<div class="words">${p.w.map((x,k)=>`<div class="w" onclick="speakId(${p.id},${k})"><div class="c">${esc(x[0])}</div><div class="p">${esc(x[1])}</div><div class="g">${esc(x[2])}</div></div>`).join("")}</div>
+<button onclick="speakId(${p.id})">${TXT.listen}</button><button class="rec" onclick="record(${p.id})">${TXT.record}</button>
+<button class="st" onclick="cycle(${p.id})">${TXT.st[s]}</button><div class="res" id="r${p.id}"></div></div></div>`}).join("")}
+render();
+</script></body></html>
