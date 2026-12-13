@@ -54,6 +54,7 @@ details{font-size:13px;color:var(--dim);margin:8px 0}
 <button onclick="exportState()" id="bExport"></button> <button class="st" onclick="document.getElementById('imp').click()" id="bImport"></button>
 <input type="file" id="imp" accept=".json,application/json" hidden onchange="importState(this.files[0])"><div id="saveMsg" style="margin-top:6px"></div></div>
 <div class="box spende" id="spende"></div>
+<details class="box" id="legal" open><summary style="cursor:pointer;color:#f8fafc;font-size:16px">ℹ️ Hinweise, Haftung, Datenschutz</summary><div id="legalText" style="margin-top:8px"></div></details>
 <p style="font-size:12px;color:#64748b" id="foot"></p>
 </div>
 <div id="stopbar" hidden><button onclick="stopAll()" id="bStop"></button></div>
@@ -63,7 +64,8 @@ const THEMA={
 key:"vorlage-fisch",                       // eindeutig je Datei (Lernstand)
 title:"🐟 Am Fischstand",
 subtitle:"Deutsch → Englisch · Verkaufen am Kiosk",
-version:"2026-12-13"
+version:"2026-12-13",
+author:""                                  // optional: Name oder Kürzel des Erstellers, leer = ohne Namen
 };
 // Ausgangssprache (Muttersprache des Lernenden) und Zielsprache
 const SRC={code:"de-DE",name:"Deutsch"};
@@ -103,10 +105,19 @@ const phrases=[
 ];
 // Spende: link leer lassen, solange es noch keinen gibt (dann nur der Text)
 const SPENDE={
-title:"💛 Gefällt dir die Datei?",
-text:"Sie ist kostenlos. Wer Danke sagen möchte, kann gern eine kleine Spende geben.",
+title:"💛 Freiwilliges Dankeschön",
+text:"Die Datei ist kostenlos. Wer Danke sagen möchte, kann gern etwas geben – ganz freiwillig, ohne Gegenleistung.",
 link:"",linkText:"Jetzt spenden"
 };
+// Rechtliche Hinweise (in jeder Datei gleich lassen; {version} und {kennung} werden eingesetzt)
+const LEGAL=[
+"<b>Stand und Herkunft:</b> Diese Lerndatei wurde nach bestem Wissen und Gewissen erstellt. Stand {version}, Inhalts-Kennung {kennung}. Die Kennung wird aus dem Inhalt berechnet – wurde etwas verändert oder ergänzt, zeigt die Datei eine andere Kennung. Nur die unveränderte Fassung mit dieser Kennung stammt vom Ersteller; für veränderte oder ergänzte Fassungen wird keine Verantwortung übernommen.",
+"<b>Keine Gewähr:</b> Übersetzungen, Aussprachehilfen und Beispiele können Fehler enthalten und ersetzen keine Prüfung durch Muttersprachler oder Fachleute. Die Nutzung erfolgt auf eigene Verantwortung. Bitte nicht auf diese Datei verlassen, wenn es auf Richtigkeit ankommt – etwa bei Preisen, Gewichten, Zutaten und Allergenen, Gesundheit, Sicherheit, Verträgen oder Behörden.",
+"<b>Haftung:</b> Die Datei wird unentgeltlich überlassen. Eine Haftung besteht nur im gesetzlich zwingenden Umfang, insbesondere bei Vorsatz und grober Fahrlässigkeit.",
+"<b>Dankeschön ist keine Bezahlung:</b> Ein freiwilliger Beitrag ist eine Schenkung. Dadurch entsteht kein Vertrag und kein Anspruch auf Leistungen, Korrekturen, Aktualisierungen oder Unterstützung. Eine Spendenquittung kann nicht ausgestellt werden.",
+"<b>Weitergabe:</b> Die Datei darf unverändert und kostenlos weitergegeben werden.",
+"<b>Datenschutz:</b> Die Datei sendet selbst keine Daten. Der Lernstand bleibt im Browser dieses Geräts (oder in einer Datei, die du selbst sicherst). Beim Nachsprechen schickt der Browser (Chrome) die Aufnahme zur Spracherkennung an Google; dafür gelten die Bedingungen von Google. Das Vorlesen nutzt die Stimmen des Geräts."
+];
 // ===================== ENDE INHALT =====================
 
 const $=id=>document.getElementById(id);
@@ -115,7 +126,11 @@ document.title=THEMA.title.replace(/^\W+/,"");$("title").textContent=THEMA.title
 $("tTempo").textContent=TXT.tempo;$("tPause").textContent=TXT.pause;$("guide").textContent=TXT.guide;$("listenOnly").textContent=TXT.listenOnly;
 $("mictest").textContent=TXT.mictest;$("bStop").textContent=TXT.stop;$("panel").textContent=TXT.start;
 $("tSaveH").textContent=TXT.saveH;$("tSaveP").textContent=TXT.saveP;$("bExport").textContent=TXT.export;$("bImport").textContent=TXT.import;
-$("foot").textContent=TXT.foot+THEMA.version;
+// 20261213 NEU Inhalts-Kennung: Prüfsumme über alle Inhalte. Jede Änderung an Sätzen, Kapiteln oder Texten ergibt eine andere Kennung.
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).toUpperCase().padStart(8,"0")}
+const KENNUNG=(k=>k.slice(0,4)+"-"+k.slice(4))(fnv(JSON.stringify([THEMA,SRC.code,TGT.code,TXT,CHAPTERS,phrases,SPENDE,LEGAL])));
+$("foot").textContent=TXT.foot+THEMA.version+" · Inhalts-Kennung "+KENNUNG+(THEMA.author?" · erstellt von "+THEMA.author:"");
+$("legalText").innerHTML=LEGAL.map(x=>"<p style='margin:0 0 8px'>"+x.replace("{version}",esc(THEMA.version)).replace("{kennung}","<b>"+KENNUNG+"</b>")+"</p>").join("");
 $("spende").innerHTML="<h3>"+esc(SPENDE.title)+"</h3>"+esc(SPENDE.text)+(SPENDE.link?' <a href="'+esc(SPENDE.link)+'" target="_blank" rel="noopener">'+esc(SPENDE.linkText)+"</a>":"");
 if(location.protocol==="file:"||location.protocol==="content:"){const h=$("filehint");h.innerHTML=TXT.filehint;h.style.display="block"}
 
@@ -124,7 +139,7 @@ const KEY="lern:"+THEMA.key+":";
 const ls={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 let status=ls.get("status",{});
 let chap=ls.get("chap",CHAPTERS[0].id);if(!CHAPTERS.some(c=>c.id===chap))chap=CHAPTERS[0].id;
-function exportState(){const data={thema:THEMA.key,version:THEMA.version,saved:new Date().toISOString(),status,chap};
+function exportState(){const data={thema:THEMA.key,version:THEMA.version,kennung:KENNUNG,saved:new Date().toISOString(),status,chap};
 const name="lernstand-"+THEMA.key+"-"+new Date().toISOString().slice(0,10)+".json";
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download=name;
 document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$("saveMsg").textContent=TXT.saved+name}
