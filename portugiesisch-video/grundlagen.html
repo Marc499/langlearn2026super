@@ -65,7 +65,7 @@ label{display:inline-block;margin:2px 14px 2px 0}
 <label>Sprechzeit (s): <input type="number" id="win" min="3" max="20" value="7" style="width:50px"></label>
 <label>Schwelle %: <input type="number" id="thr" min="30" max="100" value="70" style="width:55px"></label>
 <details><summary>So funktioniert „Schnell lernen“</summary>Es wird immer mit einem Block von Sätzen (einstellbar, z. B. 3) aus deinen Favoriten gelernt (alte Wiederholungen zuerst, dann neue).
-Je Satz: Deutsch – Pause – Portugiesisch – Pause – Portugiesisch – dann fragt die App „Gewusst?“ und hört 4 Sekunden zu. Du kannst auch die Knöpfe antippen.<br>
+Je Satz: Deutsch – Pause – Portugiesisch – Pause – Portugiesisch – dann fragt die App einmal „Hast du es gewusst?“ und hört 6 Sekunden zu. Ohne Antwort oder bei „nein“ sagt sie nur „Wird gleich wiederholt.“ Du kannst auch die Knöpfe antippen.<br>
 <b>„gewusst“</b> oder <b>„nur das Wort gewusst“</b> = gewusst · <b>„nicht gewusst“</b> = nicht gewusst.<br>
 Gewusst: der Satz kommt noch 2× im Pool, wird jedes Mal wieder abgefragt. Dreimal hintereinander gewusst → raus aus dem Pool, Wiederholung nach <b>2 Tagen</b>, danach nach <b>4 Tagen</b>, dann ist er <b>gelernt</b>.<br>
 Einmal „nicht gewusst“ → zurück auf Anfang, bleibt im Pool. Sagst du nichts, fragt die App noch einmal; dann geht es ohne Wertung weiter.</details>
@@ -229,7 +229,7 @@ function answer(k){if(answerBtn)answerBtn(k)}
 const askHTML='<div style="margin-top:8px"><button onclick="answer(\'yes\')" style="background:#16a34a">✅ Gewusst</button><button onclick="answer(\'yes\')" style="background:#ca8a04">🟡 Nur das Wort</button><button onclick="answer(\'no\')" style="background:#b91c1c">❌ Nicht gewusst</button></div>';
 // Ergebnis verbuchen, gibt den Satz zurück, den die App sagt
 function book(id,k){const pr=prog[id]||(prog[id]={s:0,h:0});
-if(k==="no"){prog[id]={s:0,h:0};delete due[id];if(!pool.includes(id))pool.push(id);saveDue();return "Nicht schlimm, der Satz kommt gleich wieder."}
+if(k==="no"){prog[id]={s:0,h:0};delete due[id];if(!pool.includes(id))pool.push(id);saveDue();return "Wird gleich wiederholt."}
 if(pr.s===0){pr.h=(pr.h||0)+1;if(pr.h<NEED){saveDue();return "Gut. Noch "+(NEED-pr.h===1?"einmal":"zweimal")+"."}
 pr.s=1;pr.h=0;due[id]=Date.now()+2*DAY;pool=pool.filter(x=>x!==id);saveDue();return "Prima, dreimal gewusst. In zwei Tagen wieder."}
 if(pr.s===1){pr.s=2;due[id]=Date.now()+4*DAY;pool=pool.filter(x=>x!==id);saveDue();return "Gewusst. In vier Tagen wieder."}
@@ -255,10 +255,11 @@ panel(head+"🇩🇪 "+esc(p.de)+"<br>"+LANG.flag+" <b>"+esc(p.pt)+"</b><br>"+es
 await wait(Q());if(!alive())break;
 await tl(p.pt);if(!alive())break;
 let k=null;
-for(let t=0;t<2&&!k&&alive();t++){panel(head+LANG.flag+" <b>"+esc(p.pt)+"</b><br>🎙 Gewusst? <small>„gewusst“ · „nur das Wort“ · „nicht gewusst“</small>"+askHTML,true);
-await de(t?"Hast du es gewusst?":"Gewusst?");if(!alive())break;k=await listenAnswer(4000)}
+// 20261215 nur noch EINMAL fragen; ohne Antwort nur „Wird gleich wiederholt.“
+panel(head+LANG.flag+" <b>"+esc(p.pt)+"</b><br>🎙 Hast du es gewusst? <small>„gewusst“ · „nur das Wort“ · „nicht gewusst“</small>"+askHTML,true);
+await de("Hast du es gewusst?");if(!alive())break;k=await listenAnswer(6000);
 if(!alive())break;
-if(!k){panel(head+"Keine Antwort – weiter ohne Wertung.");idx++;continue}
+if(!k){panel(head+"Keine Antwort – wird gleich wiederholt.");await de("Wird gleich wiederholt.");idx++;continue}
 const msg=book(id,k);panel(head+(k==="yes"?"✅ ":"❌ ")+esc(msg));await de(msg);render();
 if(pool[idx]===id)idx++}
 if(runToken===my&&running){running=false;b.textContent="⚡ Schnell lernen";b.className="";mark(null);syncBar();keepAwake(false);render()}}
